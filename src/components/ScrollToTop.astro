@@ -1,0 +1,35 @@
+---
+---
+
+<button
+  id="hpt-scroll-top"
+  type="button"
+  aria-label="Volver arriba"
+  title="Volver arriba"
+  class="pointer-events-none fixed bottom-20 right-5 z-40 flex h-11 w-11 translate-y-3 items-center justify-center rounded-full border border-white/20 bg-brand-navy text-white opacity-0 shadow-xl transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-teal cursor-pointer"
+>
+  <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+  </svg>
+</button>
+
+<script>
+  const scrollBtn = document.getElementById('hpt-scroll-top');
+
+  function updateScrollBtn() {
+    if (!scrollBtn) return;
+    const show = window.scrollY > 300;
+    scrollBtn.classList.toggle('opacity-0', !show);
+    scrollBtn.classList.toggle('translate-y-3', !show);
+    scrollBtn.classList.toggle('pointer-events-none', !show);
+    scrollBtn.classList.toggle('opacity-100', show);
+    scrollBtn.classList.toggle('translate-y-0', show);
+  }
+
+  window.addEventListener('scroll', updateScrollBtn, { passive: true });
+  updateScrollBtn();
+
+  scrollBtn?.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+</script>

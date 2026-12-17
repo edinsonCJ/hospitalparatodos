@@ -26,6 +26,11 @@ async function main() {
   const canonicalMismatches = [];
   const spamFound = [];
   const brokenImages = new Set();
+  const incomingLinks = new Map();
+  for (const fullUrl of inventory.allUrls) {
+    incomingLinks.set(new URL(fullUrl).pathname, 0);
+  }
+  let totalArticleContextualLinks = 0;
 
   for (const fullUrl of inventory.allUrls) {
     const pathname = new URL(fullUrl).pathname; // e.g. "/" or "/laboratorio-clinico/"
@@ -38,6 +43,23 @@ async function main() {
     }
 
     const html = await fs.readFile(htmlFile, 'utf-8');
+
+    // Count internal links pointing to other inventory URLs
+    const seenTargets = new Set();
+    for (const m of html.matchAll(/<a\b[^>]+href=["'](\/[^"'#?]*)["']/gi)) {
+      const target = m[1];
+      if (target !== pathname && incomingLinks.has(target) && !seenTargets.has(target)) {
+        seenTargets.add(target);
+        incomingLinks.set(target, (incomingLinks.get(target) || 0) + 1);
+      }
+    }
+
+    // Count contextual links inside <article>
+    const articleMatch = html.match(/<article\b[^>]*>([\s\S]*?)<\/article>/i);
+    if (articleMatch) {
+      const artLinks = [...articleMatch[1].matchAll(/<a\b[^>]+href=["'](\/[^"'#?]*)["']/gi)];
+      totalArticleContextualLinks += artLinks.length;
+    }
 
     // Check canonical
     const canonMatch = html.match(/<link[^>]+rel=["']canonical["'][^>]+href=["']([^"']+)["']/i);
@@ -68,6 +90,10 @@ async function main() {
   const hasRobots = await fileExists(path.join(DIST, 'robots.txt'));
   const hasHtaccess = await fileExists(path.join(DIST, '.htaccess'));
 
+  const orphanPages = [...incomingLinks.entries()]
+    .filter(([, count]) => count === 0)
+    .map(([p]) => p);
+
   console.log('=== AUDITORÍA SEO POST-BUILD ===');
   console.log(`URLs verificadas: ${okCount}/${inventory.allUrls.length}`);
   console.log(`Sitemap generado (sitemap-index.xml): ${hasSitemap ? 'OK' : 'FALTA'}`);
@@ -77,6 +103,10 @@ async function main() {
   console.log(`Diferencias en canonical: ${canonicalMismatches.length}`);
   console.log(`Rastros de spam: ${spamFound.length}`);
   console.log(`Imágenes locales rotas: ${brokenImages.size}`);
+  console.log(`Páginas huérfanas (sin enlaces internos): ${orphanPages.length}`);
+  console.log(`Enlaces contextuales dentro de artículos: ${totalArticleContextualLinks}`);
+
+  if (orphanPages.length) console.log('\nHUÉRFANAS:', orphanPages);
 
   if (missingUrls.length) console.log('\nFALTANTES:', missingUrls);
   if (canonicalMismatches.length) console.log('\nCANONICAL MISMATCH:', canonicalMismatches);

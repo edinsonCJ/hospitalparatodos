@@ -7,7 +7,7 @@ const currentPath = Astro.url.pathname;
 <header class="sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
   <!-- Top info bar -->
   <div class="bg-brand-navy text-white">
-    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-2 text-xs sm:px-6 lg:px-8">
+    <div class="mx-auto flex max-w-[1500px] flex-wrap items-center justify-between gap-2 px-4 py-2 text-xs sm:px-6 lg:px-8">
       <div class="flex flex-wrap items-center gap-x-5 gap-y-1">
         <span class="font-medium text-teal-200">Granada · Villavicencio · Acacías (Meta)</span>
         <a href={SITE.phones[0].href} class="hover:text-teal-300 transition">Tel: {SITE.phones[0].label}</a>
@@ -21,7 +21,7 @@ const currentPath = Astro.url.pathname;
   </div>
 
   <!-- Main nav -->
-  <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+  <div class="mx-auto flex max-w-[1500px] items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
     <a href="/" class="flex shrink-0 items-center gap-3 rounded-lg bg-brand-navy px-3 py-1.5 shadow-sm transition hover:opacity-95" aria-label="Inicio - Hospital para Todos">
       <img src={SITE.logo} alt="Hospital para Todos" class="h-10 w-auto object-contain" width="160" height="40" />
     </a>

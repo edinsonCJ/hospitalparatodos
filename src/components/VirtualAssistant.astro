@@ -1,0 +1,371 @@
+---
+import { SITE } from '../data/site';
+
+const quickQuestions = [
+  '¿Cómo agendo una cita?',
+  '¿Qué exámenes médicos ocupacionales realizan?',
+  '¿Qué exámenes ofrece el laboratorio clínico?',
+  '¿Dónde están ubicados y cuáles son los teléfonos?',
+];
+---
+
+<!-- Floating Trigger Stack (Bottom Right) -->
+<div class="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
+  <!-- Chat Window -->
+  <div
+    id="hpt-assistant-panel"
+    role="dialog"
+    aria-label="Asistente virtual Hospital para Todos"
+    aria-hidden="true"
+    class="hidden w-[365px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl"
+  >
+    <!-- Header -->
+    <div class="flex items-center justify-between bg-brand-navy px-5 py-4 text-white">
+      <div class="flex items-center gap-3">
+        <div class="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white p-1.5 shadow-sm">
+          <img src={SITE.favicon} alt="Hospital para Todos" class="h-full w-full object-contain" width="36" height="36" />
+        </div>
+        <div>
+          <p class="text-base font-bold leading-tight">Asistente Hospital para Todos</p>
+          <p class="text-xs text-teal-200">Orientación sobre servicios y citas</p>
+        </div>
+      </div>
+      <button
+        id="hpt-assistant-close"
+        type="button"
+        aria-label="Cerrar asistente"
+        class="rounded-lg p-1.5 text-white/80 transition hover:bg-white/15 hover:text-white cursor-pointer"
+      >
+        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Messages Area -->
+    <div id="hpt-assistant-messages" class="max-h-[380px] space-y-3 overflow-y-auto bg-slate-50/90 p-4">
+      <!-- Welcome Bubble -->
+      <div class="max-w-[92%] rounded-2xl rounded-tl-sm border border-slate-200/80 bg-white px-4 py-3 text-sm leading-relaxed text-slate-700 shadow-xs">
+        Hola, soy el asistente virtual de <strong>Hospital para Todos</strong>. Puedo orientarte sobre citas, exámenes médicos ocupacionales, laboratorio clínico, sedes y cotizaciones. No doy diagnósticos ni reemplazo la consulta médica. Si es una urgencia, llama al <strong>123</strong>.
+      </div>
+
+      <!-- Quick Question Buttons -->
+      <div id="hpt-quick-questions" class="space-y-2 pt-1">
+        {quickQuestions.map((q) => (
+          <button
+            type="button"
+            data-quick-question={q}
+            class="w-full rounded-xl border border-brand-navy/35 bg-white px-4 py-2.5 text-left text-sm font-medium text-brand-navy shadow-xs transition hover:border-brand-teal hover:bg-brand-soft hover:text-brand-navy cursor-pointer"
+          >
+            {q}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <!-- Input Bar & Disclaimer -->
+    <div class="border-t border-slate-200 bg-white p-3.5">
+      <form id="hpt-assistant-form" class="flex items-center gap-2">
+        <input
+          id="hpt-assistant-input"
+          type="text"
+          autocomplete="off"
+          placeholder="Escribe tu pregunta"
+          class="flex-1 rounded-full border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-800 placeholder-slate-400 outline-none transition focus:border-brand-teal focus:ring-2 focus:ring-brand-teal/20"
+        />
+        <button
+          type="submit"
+          aria-label="Enviar pregunta"
+          class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-teal text-white shadow-sm transition hover:bg-brand-teal-dark cursor-pointer"
+        >
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+          </svg>
+        </button>
+      </form>
+      <p class="mt-2.5 text-[11px] leading-snug text-slate-500">
+        Orientación informativa automática; puede contener imprecisiones. No reemplaza la consulta médica. En una urgencia llama al 123.
+      </p>
+    </div>
+  </div>
+
+  <!-- Floating Buttons Row -->
+  <div class="flex items-center gap-2.5">
+    <a
+      href={`https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent('Hola Hospital para Todos, necesito información sobre sus servicios.')}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Escribir por WhatsApp"
+      class="inline-flex h-12 w-12 items-center justify-center rounded-full bg-emerald-600 text-white shadow-xl transition hover:scale-105 hover:bg-emerald-700"
+      title="Escribir por WhatsApp"
+    >
+      <svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M20.52 3.48A11.86 11.86 0 0012.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.6 5.95L0 24l6.33-1.66a11.86 11.86 0 005.72 1.46h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.43-8.43zm-8.47 18.31h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.86 9.86 0 01-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 012.9 6.99c0 5.46-4.44 9.9-9.89 9.9zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+      </svg>
+    </a>
+
+    <button
+      id="hpt-assistant-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="hpt-assistant-panel"
+      class="inline-flex items-center gap-2.5 rounded-full bg-brand-navy px-5 py-3 text-sm font-bold text-white shadow-xl transition hover:scale-105 hover:bg-brand-navy-dark cursor-pointer"
+    >
+      <svg class="h-5 w-5 text-brand-teal" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+      </svg>
+      <span>Asistente virtual</span>
+    </button>
+  </div>
+</div>
+
+<script define:vars={{ waNumber: SITE.whatsappNumber }}>
+  const toggleBtn = document.getElementById('hpt-assistant-toggle');
+  const closeBtn = document.getElementById('hpt-assistant-close');
+  const panel = document.getElementById('hpt-assistant-panel');
+  const messagesEl = document.getElementById('hpt-assistant-messages');
+  const form = document.getElementById('hpt-assistant-form');
+  const input = document.getElementById('hpt-assistant-input');
+
+  function normalize(text) {
+    return text
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .trim();
+  }
+
+  const KNOWLEDGE = [
+    {
+      keys: ['urgencia', 'emergencia', 'infarto', 'dolor de pecho', 'desmayo', 'sangrado'],
+      reply:
+        'Si presentas una urgencia médica, por favor comunícate de inmediato con la línea de emergencias <strong>123</strong> o acude al servicio de urgencias más cercano.',
+      links: [],
+    },
+    {
+      keys: ['cita', 'agendar', 'agenda', 'reservar', 'turno', 'programar'],
+      reply:
+        'Puedes agendar tu cita en menos de 1 minuto desde nuestro formulario en línea o escribiéndonos directamente por WhatsApp al <strong>312 320 9605</strong> (también puedes llamar al <strong>302 203 6120</strong>).',
+      links: [
+        { label: 'Ir al formulario de citas', href: '/citas/' },
+        { label: 'Agendar por WhatsApp', href: `https://wa.me/${waNumber}?text=${encodeURIComponent('Hola Hospital para Todos, quiero agendar una cita.')}`, external: true },
+      ],
+    },
+    {
+      keys: ['ocupacional', 'ingreso', 'egreso', 'periodico', 'empresa', 'laboral', 'trabajo', 'certificado medico'],
+      reply:
+        'Realizamos <strong>Exámenes Médicos Ocupacionales</strong> de ingreso, periódicos y de egreso, además de evaluaciones para <strong>Trabajo en Alturas</strong>, <strong>Manipulación de Alimentos</strong>, <strong>Psicología Organizacional</strong>, <strong>Fisioterapia Ocupacional</strong> y <strong>CRC Ocupacional</strong>.',
+      links: [
+        { label: 'Exámenes Ocupacionales', href: '/examenes-medicos-ocupacionales/' },
+        { label: 'Trabajo en Alturas', href: '/trabajo-en-alturas/' },
+        { label: 'Manipulación de Alimentos', href: '/manipulacion-de-alimentos/' },
+        { label: 'Solicitar Cotización', href: '/cotizacion/' },
+      ],
+    },
+    {
+      keys: ['altura', 'alturas'],
+      reply:
+        'Contamos con evaluación médica ocupacional completa para <strong>Trabajo en Alturas</strong> con entrega oportuna de tu certificado de aptitud.',
+      links: [
+        { label: 'Ver Trabajo en Alturas', href: '/trabajo-en-alturas/' },
+        { label: 'Agendar Cita', href: '/citas/' },
+      ],
+    },
+    {
+      keys: ['alimento', 'alimentos', 'manipulacion', 'manipulador'],
+      reply:
+        'Realizamos los exámenes requeridos y expedimos el certificado médico para <strong>Manipulación de Alimentos</strong>.',
+      links: [
+        { label: 'Ver Manipulación de Alimentos', href: '/manipulacion-de-alimentos/' },
+        { label: 'Agendar Cita', href: '/citas/' },
+      ],
+    },
+    {
+      keys: ['laboratorio', 'sangre', 'citologia', 'uroanalisis', 'hematico', 'embarazo', 'glicemia', 'colesterol', 'adn', 'paternidad', 'examenes'],
+      reply:
+        'En nuestro <strong>Laboratorio Clínico</strong> realizamos cuadro hemático, citología, uroanálisis, perfil lipídico, glicemia, pruebas de embarazo, marcadores tumorales, espermograma y <strong>Pruebas de Paternidad (ADN)</strong>.',
+      links: [
+        { label: 'Ver Laboratorio Clínico', href: '/laboratorio-clinico/' },
+        { label: 'Prueba de Paternidad (ADN)', href: '/prueba-de-paternidad-adn/' },
+        { label: 'Agendar Cita', href: '/citas/' },
+      ],
+    },
+    {
+      keys: ['optometria', 'visiometria', 'ojo', 'ojos', 'vision', 'visual', 'gafas', 'lentes'],
+      reply:
+        'Ofrecemos valoración visual profesional en <strong>Optometría</strong> y tamizaje laboral en <strong>Visiometría</strong>.',
+      links: [
+        { label: 'Optometría', href: '/optometria/' },
+        { label: 'Visiometría', href: '/visiometria/' },
+      ],
+    },
+    {
+      keys: ['audiometria', 'oido', 'audicion', 'auditivo', 'fonoaudiologia', 'espirometria', 'pulmon'],
+      reply:
+        'Contamos con exámenes diagnósticos de <strong>Audiometría</strong>, <strong>Fonoaudiología</strong> y <strong>Espirometría</strong> para pacientes particulares y empresas.',
+      links: [
+        { label: 'Audiometría', href: '/audiometria/' },
+        { label: 'Fonoaudiología', href: '/fonoaudiologia/' },
+        { label: 'Espirometría', href: '/espirometria/' },
+      ],
+    },
+    {
+      keys: ['licencia', 'conducir', 'pase', 'armas', 'porte', 'seguridad vial', 'crc'],
+      reply:
+        'Realizamos evaluaciones médicas para <strong>Licencia de Conducir</strong>, <strong>Tenencia y Porte de Armas</strong>, <strong>CRC Ocupacional</strong> y apoyo a <strong>Plan Estratégico de Seguridad Vial</strong>.',
+      links: [
+        { label: 'Licencia de Conducir', href: '/licencia-de-conducir/' },
+        { label: 'Tenencia y Porte de Armas', href: '/tenencia-y-porte-de-armas/' },
+        { label: 'Plan de Seguridad Vial', href: '/seguridad-vial/' },
+      ],
+    },
+    {
+      keys: ['medicina general', 'medicina interna', 'internista', 'consulta', 'medico', 'rehabilitacion'],
+      reply:
+        'Atendemos consultas en <strong>Medicina General</strong>, <strong>Medicina Interna</strong> y programas de <strong>Rehabilitación Integral</strong>.',
+      links: [
+        { label: 'Medicina General', href: '/medicina-general/' },
+        { label: 'Medicina Interna', href: '/medicina-interna/' },
+        { label: 'Rehabilitación Integral', href: '/rehabilitacion-integral/' },
+      ],
+    },
+    {
+      keys: ['vacuna', 'vacunas', 'vacunacion', 'brigada', 'brigadas', 'extramural'],
+      reply:
+        'Organizamos <strong>Brigadas de Salud</strong>, jornadas <strong>Extramurales</strong> y esquemas de <strong>Vacunación Empresarial</strong> y distribución de vacunas en todo el Meta.',
+      links: [
+        { label: 'Brigadas de Salud', href: '/brigadas-de-salud/' },
+        { label: 'Vacunación Empresarial', href: '/vacunacion-empresarial/' },
+        { label: 'Cotizar Brigada', href: '/cotizacion/' },
+      ],
+    },
+    {
+      keys: ['precio', 'precios', 'valor', 'costo', 'cotizacion', 'cotizar', 'tarifa', 'cuanto cuesta'],
+      reply:
+        'Con gusto te enviamos los valores exactos según el servicio o la cantidad de colaboradores. Puedes solicitar una cotización rápida en línea o por WhatsApp.',
+      links: [
+        { label: 'Ir a Cotización', href: '/cotizacion/' },
+        { label: 'Cotizar por WhatsApp', href: `https://wa.me/${waNumber}?text=${encodeURIComponent('Hola Hospital para Todos, quiero solicitar una cotización.')}`, external: true },
+      ],
+    },
+    {
+      keys: ['resultado', 'resultados', 'tramite', 'tramites', 'certificado', 'historia'],
+      reply:
+        'Para consultar resultados, certificados o realizar un trámite administrativo, ingresa a nuestra sección de <strong>Trámites y Consultas</strong> o escríbenos por WhatsApp.',
+      links: [
+        { label: 'Trámites y Consultas', href: '/tramites-y-consultas/' },
+      ],
+    },
+    {
+      keys: ['ubicacion', 'ubicados', 'direccion', 'sede', 'sedes', 'donde', 'telefono', 'telefonos', 'horario', 'granada', 'villavicencio', 'acacias', 'contacto'],
+      reply:
+        'Tenemos 3 sedes en el Meta:<br>• <strong>Granada:</strong> Cra. 13 #14-26<br>• <strong>Villavicencio:</strong> Calle 26 C No. 37-38, Siete de Agosto<br>• <strong>Acacías:</strong> Calle 14 A # 33 - 21<br><br>Líneas de atención: <strong>312 320 9605</strong> · <strong>302 203 6120</strong> · <strong>302 216 7280</strong>.',
+      links: [
+        { label: 'Agendar Cita', href: '/citas/' },
+        { label: 'Escribir por WhatsApp', href: `https://wa.me/${waNumber}?text=${encodeURIComponent('Hola Hospital para Todos, necesito información sobre horarios y sedes.')}`, external: true },
+      ],
+    },
+  ];
+
+  function findAnswer(rawText) {
+    const q = normalize(rawText);
+    for (const item of KNOWLEDGE) {
+      if (item.keys.some((k) => q.includes(k))) {
+        return item;
+      }
+    }
+    return {
+      reply:
+        'Gracias por tu consulta. Para darte una respuesta exacta sobre este caso, un asesor de <strong>Hospital para Todos</strong> puede atenderte ahora mismo por WhatsApp o en el <strong>312 320 9605</strong>.',
+      links: [
+        {
+          label: 'Consultar por WhatsApp',
+          href: `https://wa.me/${waNumber}?text=${encodeURIComponent(`Hola Hospital para Todos, tengo esta pregunta: ${rawText}`)}`,
+          external: true,
+        },
+        { label: 'Agendar Cita', href: '/citas/' },
+      ],
+    };
+  }
+
+  function appendUserBubble(text) {
+    const div = document.createElement('div');
+    div.className = 'ml-auto max-w-[85%] rounded-2xl rounded-tr-sm bg-brand-navy px-4 py-2.5 text-sm text-white shadow-xs';
+    div.textContent = text;
+    messagesEl?.appendChild(div);
+  }
+
+  function appendBotBubble(answer) {
+    const wrap = document.createElement('div');
+    wrap.className = 'max-w-[92%] space-y-2.5 rounded-2xl rounded-tl-sm border border-slate-200/80 bg-white px-4 py-3 text-sm leading-relaxed text-slate-700 shadow-xs';
+
+    const p = document.createElement('div');
+    p.innerHTML = answer.reply;
+    wrap.appendChild(p);
+
+    if (answer.links && answer.links.length > 0) {
+      const btnRow = document.createElement('div');
+      btnRow.className = 'flex flex-wrap gap-1.5 pt-1';
+      for (const link of answer.links) {
+        const a = document.createElement('a');
+        a.href = link.href;
+        a.textContent = link.label;
+        if (link.external) {
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+        }
+        a.className =
+          'inline-flex items-center rounded-lg bg-brand-soft px-3 py-1.5 text-xs font-semibold text-brand-navy transition hover:bg-brand-teal hover:text-white';
+        btnRow.appendChild(a);
+      }
+      wrap.appendChild(btnRow);
+    }
+
+    messagesEl?.appendChild(wrap);
+    if (messagesEl) {
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+  }
+
+  function handleQuestion(text) {
+    const trimmed = text.trim();
+    if (!trimmed) return;
+    appendUserBubble(trimmed);
+    const answer = findAnswer(trimmed);
+    setTimeout(() => appendBotBubble(answer), 180);
+    if (messagesEl) {
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+  }
+
+  function setOpen(open) {
+    if (!panel || !toggleBtn) return;
+    panel.classList.toggle('hidden', !open);
+    panel.setAttribute('aria-hidden', String(!open));
+    toggleBtn.setAttribute('aria-expanded', String(open));
+    if (open) {
+      input?.focus();
+    }
+  }
+
+  toggleBtn?.addEventListener('click', () => {
+    const isHidden = panel?.classList.contains('hidden');
+    setOpen(Boolean(isHidden));
+  });
+
+  closeBtn?.addEventListener('click', () => setOpen(false));
+
+  document.querySelectorAll('[data-quick-question]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const q = btn.getAttribute('data-quick-question') || '';
+      handleQuestion(q);
+    });
+  });
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!input) return;
+    handleQuestion(input.value);
+    input.value = '';
+  });
+</script>

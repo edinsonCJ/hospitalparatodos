@@ -70,63 +70,138 @@ const featuredServices = [
   ogImage={yoast.ogImage}
   modifiedTime={yoast.modifiedTime}
 >
-  <!-- Hero Section -->
-  <section class="relative overflow-hidden bg-gradient-to-br from-brand-navy via-brand-navy to-brand-navy-dark text-white">
-    <div class="absolute inset-0 opacity-15" style="background-image: radial-gradient(circle at 20% 20%, #00b3a4 0%, transparent 45%), radial-gradient(circle at 80% 80%, #00b3a4 0%, transparent 40%);"></div>
-    <div class="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:px-8 lg:py-24">
-      <div class="space-y-6 lg:col-span-7">
-        <span class="inline-flex items-center gap-2 rounded-full border border-teal-400/30 bg-teal-500/15 px-4 py-1.5 text-xs font-semibold tracking-wide text-teal-200">
-          Granada · Villavicencio · Acacías, Meta
-        </span>
-        <h1 class="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:leading-tight">
-          Bienvenidos a <span class="text-brand-teal">Hospital para Todos</span>
-        </h1>
-        <p class="max-w-2xl text-lg leading-relaxed text-slate-200">
-          Cuidamos tu salud y la de tus trabajadores con servicios de medicina general, medicina interna, laboratorio clínico, exámenes médicos ocupacionales y brigadas de salud en el Meta.
-        </p>
-        <div class="flex flex-wrap gap-3 pt-2">
-          <a
-            href="/citas/"
-            class="inline-flex items-center justify-center rounded-xl bg-brand-teal px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-teal-950/30 transition hover:bg-brand-teal-dark"
-          >
-            Agendar Cita
-          </a>
-          <a
-            href="/cotizacion/"
-            class="inline-flex items-center justify-center rounded-xl border border-white/25 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/20"
-          >
-            Cotización Empresarial
-          </a>
-          <a
-            href={whatsappUrl('Hola Hospital para Todos, quiero información sobre sus servicios médicos.')}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center justify-center rounded-xl border border-teal-400/40 px-5 py-3.5 text-sm font-semibold text-teal-200 transition hover:bg-teal-500/15"
-          >
-            WhatsApp: 312 320 9605
-          </a>
-        </div>
-      </div>
+  <!-- Light, Airy Clinical Hero Banner with Subtle Medical Texture -->
+  <section class="hero-medical-texture relative overflow-hidden pb-16 pt-12 lg:pb-24 lg:pt-16">
+    <!-- Subtle luminous background accents -->
+    <div
+      class="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-brand-teal/10 blur-3xl"
+      aria-hidden="true"
+    ></div>
+    <div
+      class="pointer-events-none absolute -left-24 bottom-0 h-80 w-80 rounded-full bg-blue-200/30 blur-3xl"
+      aria-hidden="true"
+    ></div>
 
-      <div class="lg:col-span-5">
-        <div class="rounded-3xl border border-white/15 bg-white/10 p-6 backdrop-blur-md shadow-2xl">
-          <h2 class="text-lg font-bold text-white">Accesos rápidos</h2>
-          <p class="mt-1 text-sm text-slate-300">Encuentra el servicio que necesitas en un clic:</p>
-          <div class="mt-5 grid grid-cols-2 gap-3 text-sm">
-            <a href="/laboratorio-clinico/" class="rounded-xl bg-white/10 p-3 font-medium text-white transition hover:bg-brand-teal">Laboratorio Clínico</a>
-            <a href="/examenes-medicos-ocupacionales/" class="rounded-xl bg-white/10 p-3 font-medium text-white transition hover:bg-brand-teal">Exámenes Ocupacionales</a>
-            <a href="/trabajo-en-alturas/" class="rounded-xl bg-white/10 p-3 font-medium text-white transition hover:bg-brand-teal">Trabajo en Alturas</a>
-            <a href="/manipulacion-de-alimentos/" class="rounded-xl bg-white/10 p-3 font-medium text-white transition hover:bg-brand-teal">Manipulación Alimentos</a>
-            <a href="/licencia-de-conducir/" class="rounded-xl bg-white/10 p-3 font-medium text-white transition hover:bg-brand-teal">Licencia de Conducir</a>
-            <a href="/tramites-y-consultas/" class="rounded-xl bg-white/10 p-3 font-medium text-white transition hover:bg-brand-teal">Trámites y Consultas</a>
+    <div class="relative mx-auto max-w-[1500px] px-4 sm:px-6 lg:px-8">
+      <div class="grid items-center gap-12 lg:grid-cols-12">
+        <!-- Left: Clean Typography & Pill CTAs -->
+        <div class="space-y-6 lg:col-span-6">
+          <p class="text-sm font-bold tracking-wide text-brand-teal-dark">
+            Hospital para Todos · Granada, Villavicencio y Acacías
+          </p>
+          <h1 class="text-4xl font-extrabold tracking-tight text-brand-navy sm:text-5xl lg:text-[3.25rem] lg:leading-[1.12]">
+            Cuidamos tu salud y la de tu familia en el Meta
+          </h1>
+          <p class="max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
+            Medicina general, medicina interna, laboratorio clínico, rehabilitación visual y auditiva, exámenes médicos ocupacionales y brigadas de salud, con un equipo humano que te atiende con respeto y sin afanes.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a
+              href="/citas/"
+              class="inline-flex items-center gap-2 rounded-full bg-brand-navy px-6 py-3.5 text-sm font-bold text-white shadow-md shadow-brand-navy/20 transition hover:bg-brand-navy-dark"
+            >
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+              Agendar cita en línea
+            </a>
+            <a
+              href={whatsappUrl('Hola Hospital para Todos, quiero información sobre sus servicios médicos.')}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-full bg-emerald-600 px-6 py-3.5 text-sm font-bold text-white shadow-md shadow-emerald-600/20 transition hover:bg-emerald-700"
+            >
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M20.52 3.48A11.86 11.86 0 0012.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.6 5.95L0 24l6.33-1.66a11.86 11.86 0 005.72 1.46h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.43-8.43zm-8.47 18.31h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.86 9.86 0 01-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 012.9 6.99c0 5.46-4.44 9.9-9.89 9.9z"/>
+              </svg>
+              Escribir por WhatsApp
+            </a>
+          </div>
+
+          <p class="pt-1 text-xs leading-relaxed text-slate-500 sm:text-sm">
+            Líneas de atención: <a href="tel:+573123209605" class="font-semibold text-slate-700 hover:text-brand-navy">312 320 9605</a> · <a href="tel:+573022036120" class="font-semibold text-slate-700 hover:text-brand-navy">302 203 6120</a> · <a href="tel:+573022167280" class="font-semibold text-slate-700 hover:text-brand-navy">302 216 7280</a>. Sede Principal: Cra. 13 #14-26, Granada, Meta.
+          </p>
+        </div>
+
+        <!-- Right: Organic Curved Facility Photo Frame -->
+        <div class="relative lg:col-span-6">
+          <!-- Decorative curved brand accent behind image -->
+          <div
+            class="pointer-events-none absolute -inset-3 rounded-[3.2rem] border-4 border-brand-teal/60 opacity-80 [clip-path:polygon(15%_0%,85%_0%,100%_20%,100%_85%,85%_100%,15%_100%,0%_85%,0%_15%)]"
+            aria-hidden="true"
+          ></div>
+          <div class="relative overflow-hidden rounded-[2.75rem] border-4 border-white bg-white shadow-2xl shadow-brand-navy/15">
+            <div class="aspect-[16/10] w-full overflow-hidden">
+              <img
+                src="/uploads/banner-hospital-para-todos.jpg"
+                alt="Fachada Hospital para Todos - Centro de Rehabilitación y Servicios Médicos en Granada, Meta"
+                class="h-full w-full scale-[1.18] object-cover object-center transition duration-500 hover:scale-[1.22]"
+                loading="eager"
+                fetchpriority="high"
+              />
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- Floating White Quick Access Card Bar -->
+  <section class="relative z-10 mx-auto -mt-10 max-w-[1500px] px-4 sm:px-6 lg:px-8">
+    <div class="grid divide-y divide-slate-100 overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xl shadow-slate-200/70 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
+      <a href="/citas/" class="group flex items-start gap-4 p-5 transition hover:bg-slate-50">
+        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-brand-navy transition group-hover:bg-brand-navy group-hover:text-white">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+        </span>
+        <div>
+          <h2 class="text-sm font-bold text-brand-navy group-hover:text-brand-teal-dark transition">Agendar una cita</h2>
+          <p class="mt-0.5 text-xs text-slate-500">Pídela en línea o por WhatsApp</p>
+        </div>
+      </a>
+
+      <a href="/laboratorio-clinico/" class="group flex items-start gap-4 p-5 transition hover:bg-slate-50">
+        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-brand-teal-dark transition group-hover:bg-brand-teal group-hover:text-white">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+          </svg>
+        </span>
+        <div>
+          <h2 class="text-sm font-bold text-brand-navy group-hover:text-brand-teal-dark transition">Laboratorio Clínico</h2>
+          <p class="mt-0.5 text-xs text-slate-500">Exámenes básicos y especializados</p>
+        </div>
+      </a>
+
+      <a href="/examenes-medicos-ocupacionales/" class="group flex items-start gap-4 p-5 transition hover:bg-slate-50">
+        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-brand-navy transition group-hover:bg-brand-navy group-hover:text-white">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+        </span>
+        <div>
+          <h2 class="text-sm font-bold text-brand-navy group-hover:text-brand-teal-dark transition">Exámenes Ocupacionales</h2>
+          <p class="mt-0.5 text-xs text-slate-500">Ingreso, alturas y alimentos</p>
+        </div>
+      </a>
+
+      <a href="/cotizacion/" class="group flex items-start gap-4 p-5 transition hover:bg-slate-50">
+        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-brand-teal-dark transition group-hover:bg-brand-teal group-hover:text-white">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+          </svg>
+        </span>
+        <div>
+          <h2 class="text-sm font-bold text-brand-navy group-hover:text-brand-teal-dark transition">Cotización Empresarial</h2>
+          <p class="mt-0.5 text-xs text-slate-500">Tarifas para empresas y brigadas</p>
+        </div>
+      </a>
+    </div>
+  </section>
+
   <!-- Featured Services -->
-  <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+  <section class="mx-auto max-w-[1500px] px-4 py-16 sm:px-6 lg:px-8">
     <div class="max-w-2xl">
       <span class="text-xs font-bold uppercase tracking-wider text-brand-teal-dark">Nuestros Servicios</span>
       <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-brand-navy">
@@ -163,7 +238,7 @@ const featuredServices = [
 
   <!-- Full Directory of Services (SEO internal linking + easy navigation) -->
   <section class="border-y border-slate-200 bg-white py-16">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-[1500px] px-4 sm:px-6 lg:px-8">
       <div class="grid gap-10 lg:grid-cols-2">
         <div class="rounded-3xl border border-slate-200 bg-slate-50/70 p-8">
           <h2 class="text-2xl font-bold text-brand-navy">Servicios Médicos y Diagnósticos</h2>
@@ -200,7 +275,7 @@ const featuredServices = [
 
   <!-- Brigadas y Eventos -->
   {events.length > 0 && (
-    <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+    <section class="mx-auto max-w-[1500px] px-4 py-16 sm:px-6 lg:px-8">
       <div class="flex flex-wrap items-end justify-between gap-4">
         <div>
           <span class="text-xs font-bold uppercase tracking-wider text-brand-teal-dark">Comunidad</span>
@@ -235,7 +310,7 @@ const featuredServices = [
   )}
 
   <!-- Locations -->
-  <section class="mx-auto max-w-7xl px-4 pb-8 sm:px-6 lg:px-8">
+  <section class="mx-auto max-w-[1500px] px-4 pb-8 sm:px-6 lg:px-8">
     <div class="rounded-3xl bg-brand-navy px-6 py-12 text-white sm:px-12">
       <div class="max-w-2xl">
         <h2 class="text-2xl font-extrabold sm:text-3xl">Encuéntranos en el Meta</h2>
