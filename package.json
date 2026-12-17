@@ -9,9 +9,18 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "migrate": "node scripts/migrate-wp.mjs",
+    "verify:seo": "node scripts/verify-seo.mjs"
   },
   "dependencies": {
-    "astro": "^7.5.2"
+    "@astrojs/sitemap": "^3.7.8",
+    "@tailwindcss/typography": "^0.5.20",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.2",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "cheerio": "^1.2.0"
   }
 }

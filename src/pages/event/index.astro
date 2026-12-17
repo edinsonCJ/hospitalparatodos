@@ -1,0 +1,54 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../data/site';
+
+const events = await getCollection('events');
+---
+
+<BaseLayout
+  title="Eventos y Brigadas de Salud - Hospital para Todos"
+  description="Consulta las brigadas de salud, jornadas médicas y eventos comunitarios realizados por Hospital para Todos en Granada y el departamento del Meta."
+  canonical={`${SITE.url}/event/`}
+  breadcrumbs={[
+    { name: 'Inicio', url: '/' },
+    { name: 'Eventos', url: '/event/' },
+  ]}
+>
+  <section class="border-b border-slate-200 bg-gradient-to-r from-brand-navy to-brand-navy-dark text-white">
+    <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <nav aria-label="Breadcrumb" class="mb-4 flex items-center gap-2 text-xs text-teal-200">
+        <a href="/" class="hover:text-white">Inicio</a>
+        <span>/</span>
+        <span>Eventos</span>
+      </nav>
+      <h1 class="text-3xl font-extrabold sm:text-4xl">Eventos y Brigadas de Salud</h1>
+      <p class="mt-2 max-w-2xl text-sm text-slate-200">
+        Jornadas médicas y brigadas de atención en Granada y el departamento del Meta.
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {events.map((ev) => (
+        <a
+          href={ev.data.wpPath}
+          class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:border-brand-teal hover:shadow-lg"
+        >
+          {ev.data.heroImage && (
+            <img src={ev.data.heroImage} alt={ev.data.title} class="h-48 w-full object-cover" loading="lazy" />
+          )}
+          <div class="flex flex-1 flex-col p-6">
+            <span class="text-xs font-semibold text-brand-teal-dark">Brigadas de Salud</span>
+            <h2 class="mt-2 text-lg font-bold text-brand-navy group-hover:text-brand-teal-dark transition">
+              {ev.data.title}
+            </h2>
+            <p class="mt-2 text-sm text-slate-600 line-clamp-3">{ev.data.excerpt}</p>
+            <span class="mt-4 text-sm font-semibold text-brand-teal-dark">Ver detalles →</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

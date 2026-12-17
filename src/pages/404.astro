@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+  title="Página no encontrada (404) - Hospital para Todos"
+  description="La página que buscas no existe o fue movida."
+  canonical={`${SITE.url}/404/`}
+  robots="noindex, follow"
+>
+  <section class="mx-auto max-w-2xl px-4 py-24 text-center">
+    <span class="inline-block rounded-full bg-brand-soft px-4 py-1.5 text-sm font-bold text-brand-teal-dark">Error 404</span>
+    <h1 class="mt-4 text-4xl font-extrabold text-brand-navy">Página no encontrada</h1>
+    <p class="mt-3 text-slate-600">
+      Lo sentimos, no pudimos encontrar la dirección que buscas. Puedes volver al inicio o agendar tu cita directamente.
+    </p>
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <a href="/" class="rounded-xl bg-brand-navy px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-navy-dark">
+        Ir al Inicio
+      </a>
+      <a href="/citas/" class="rounded-xl bg-brand-teal px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-teal-dark">
+        Agendar Cita
+      </a>
+    </div>
+  </section>
+</BaseLayout>

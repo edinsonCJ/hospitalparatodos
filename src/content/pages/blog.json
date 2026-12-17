@@ -1,0 +1,23 @@
+{
+  "id": 421,
+  "slug": "blog",
+  "wpPath": "/blog/",
+  "isHome": false,
+  "title": "Blog",
+  "date": "2022-08-23T02:43:17",
+  "modified": "2023-10-02T21:41:59",
+  "heroImage": null,
+  "excerpt": "Explora el Blog de Hospital para Todos para obtener información actualizada sobre audiometría y cuidado auditivo.",
+  "yoast": {
+    "title": "Blog - hospitalparatodos.com",
+    "description": "Explora el Blog de Hospital para Todos para obtener información actualizada sobre audiometría y cuidado auditivo.",
+    "canonical": "https://hospitalparatodos.com/blog/",
+    "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+    "ogType": "article",
+    "ogTitle": "Blog",
+    "ogDescription": "Explora el Blog de Hospital para Todos para obtener información actualizada sobre audiometría y cuidado auditivo.",
+    "ogImage": null,
+    "modifiedTime": "2023-10-02T21:41:59+00:00"
+  },
+  "html": ""
+}
