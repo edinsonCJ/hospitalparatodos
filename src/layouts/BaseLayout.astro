@@ -50,13 +50,26 @@ const orgSchema = {
   logo: new URL(SITE.logo, SITE.url).href,
   sameAs: [SITE.facebook],
   telephone: '+573123209605',
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: 'Cra. 13 #14-26',
-    addressLocality: 'Granada',
-    addressRegion: 'Meta',
-    addressCountry: 'CO',
-  },
+  contactPoint: SITE.phones.map((p) => ({
+    '@type': 'ContactPoint',
+    telephone: p.href.replace('tel:', ''),
+    contactType: 'customer service',
+    areaServed: 'CO',
+    availableLanguage: 'Spanish',
+  })),
+  department: SITE.locations.map((loc) => ({
+    '@type': 'MedicalClinic',
+    name: `${SITE.name} - ${loc.city}`,
+    hasMap: loc.mapsUrl,
+    telephone: '+573123209605',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: loc.address.split(',')[0].trim(),
+      addressLocality: loc.city.split('-')[0].trim(),
+      addressRegion: loc.city.includes('Bogotá') ? 'Bogotá D.C.' : 'Meta',
+      addressCountry: 'CO',
+    },
+  })),
 };
 
 const breadcrumbSchema =

@@ -23,7 +23,7 @@ ErrorDocument 404 /404.html
   RewriteRule ^event_cat-sitemap\.xml$ /sitemap-index.xml [R=301,L]
 
   # 3. Redirecciones 301 de enlaces anidados heredados del menú antiguo
-  RewriteRule ^examenes-medicos-ocupacionales/(prueba-de-paternidad-adn|psicologia-organizacional|tenencia-y-porte-de-armas|vacunacion-empresarial|visiometria)/?$ /$1/ [R=301,L]
+  RewriteRule ^examenes-medicos-ocupacionales/(prueba-de-paternidad-adn|psicologia-organizacional|tenencia-y-porte-de-armas|vacunacion-empresarial|visiometria|optometria|audiometria|medicina-general)/?$ /$1/ [R=301,L]
 
   # 4. Conservar enlaces antiguos a imágenes indexadas en Google Imágenes
   RewriteRule ^wp-content/uploads/(.*)$ /uploads/$1 [R=301,L]

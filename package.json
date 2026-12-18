@@ -11,7 +11,8 @@
     "preview": "astro preview",
     "astro": "astro",
     "migrate": "node scripts/migrate-wp.mjs",
-    "verify:seo": "node scripts/verify-seo.mjs"
+    "verify:seo": "node scripts/verify-seo.mjs",
+    "audit:seo": "node scripts/audit-seo.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
