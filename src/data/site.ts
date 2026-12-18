@@ -6,9 +6,10 @@ export const SITE = {
   defaultOgImage: '/uploads/2023/06/hospital-para-todos.webp',
   whatsappNumber: '573123209605',
   phones: [
+    { label: '302 216 7280', href: 'tel:+573022167280' },
     { label: '312 320 9605', href: 'tel:+573123209605' },
     { label: '302 203 6120', href: 'tel:+573022036120' },
-    { label: '302 216 7280', href: 'tel:+573022167280' },
+    { label: '301 647 6111', href: 'tel:+573016476111' },
   ],
   emails: ['gerente@protegerips.com', 'mercadeo@protegerips.com'],
   facebook: 'https://www.facebook.com/hospitalparatodos.granada',
@@ -22,19 +23,29 @@ export const SITE = {
   ],
   locations: [
     {
-      city: 'Granada, Meta',
-      address: 'Cra. 13 #14-26, Granada, Meta',
-      mapsUrl: 'https://maps.app.goo.gl/LWMk94jLLqgkqEZy6',
+      city: 'Acacías - Meta',
+      address: 'CL 14 N 33 28, Acacías - Meta',
+      mapsUrl: 'https://maps.app.goo.gl/oQ3Pi67YDX4ymRvQ7',
     },
     {
-      city: 'Villavicencio, Meta',
-      address: 'Calle 26 C No. 37-38, Siete de Agosto',
-      mapsUrl: 'https://maps.app.goo.gl/mEtKxdG67zPZZfs98',
+      city: 'Granada - Meta',
+      address: 'Cra. 13 #14-27, Granada - Meta',
+      mapsUrl: 'https://maps.app.goo.gl/RWtKkBtU1jt4cW5a7',
     },
     {
-      city: 'Acacías, Meta',
-      address: 'Calle 14 A # 33 - 21, Acacías, Meta',
-      mapsUrl: 'https://maps.app.goo.gl/LWMk94jLLqgkqEZy6',
+      city: 'Villavicencio - Meta',
+      address: 'Calle 26 C No. 37-38, Villavicencio - Meta',
+      mapsUrl: 'https://maps.app.goo.gl/JaFR8vGbpZS8aA9y5',
+    },
+    {
+      city: 'Río Negro - Bogotá',
+      address: 'Cl. 93 #57-25, Río Negro - Bogotá',
+      mapsUrl: 'https://maps.app.goo.gl/zro6T9pnEG3BBiyr8',
+    },
+    {
+      city: 'Puente Aranda - Bogotá',
+      address: 'Avenida Carrera 60 #17 25, Puente Aranda - Bogotá',
+      mapsUrl: 'https://maps.app.goo.gl/JY5FGxscMagv8Guk9',
     },
   ],
 };

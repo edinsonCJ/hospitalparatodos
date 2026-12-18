@@ -8,10 +8,12 @@ const currentPath = Astro.url.pathname;
   <!-- Top info bar -->
   <div class="bg-brand-navy text-white">
     <div class="mx-auto flex max-w-[1500px] flex-wrap items-center justify-between gap-2 px-4 py-2 text-xs sm:px-6 lg:px-8">
-      <div class="flex flex-wrap items-center gap-x-5 gap-y-1">
-        <span class="font-medium text-teal-200">Granada · Villavicencio · Acacías (Meta)</span>
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+        <span class="font-medium text-teal-200">Meta y Bogotá (5 sedes)</span>
         <a href={SITE.phones[0].href} class="hover:text-teal-300 transition">Tel: {SITE.phones[0].label}</a>
         <a href={SITE.phones[1].href} class="hidden sm:inline hover:text-teal-300 transition">{SITE.phones[1].label}</a>
+        <a href={SITE.phones[2].href} class="hidden md:inline hover:text-teal-300 transition">{SITE.phones[2].label}</a>
+        <a href={SITE.phones[3].href} class="hidden lg:inline hover:text-teal-300 transition">{SITE.phones[3].label}</a>
       </div>
       <div class="flex items-center gap-4">
         <a href="/tramites-y-consultas/" class="hover:text-teal-300 transition">Trámites y Consultas</a>

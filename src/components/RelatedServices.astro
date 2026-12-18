@@ -15,7 +15,7 @@ const related = getRelatedServices(currentSlug, 6);
 ---
 
 {related.length > 0 && (
-  <section aria-label="Servicios relacionados" class="rounded-3xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
+  <section data-reveal aria-label="Servicios relacionados" class="rounded-3xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
     <div class="mb-6 flex flex-wrap items-end justify-between gap-3">
       <div>
         <span class="text-xs font-bold uppercase tracking-wider text-brand-teal-dark">
@@ -31,10 +31,12 @@ const related = getRelatedServices(currentSlug, 6);
     </div>
 
     <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {related.map((item) => (
+      {related.map((item, idx) => (
         <a
           href={item.href}
-          class="group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-slate-50/70 p-4 transition hover:-translate-y-0.5 hover:border-brand-teal/60 hover:bg-white hover:shadow-md"
+          data-reveal
+          data-reveal-delay={String((idx % 3) + 1)}
+          class="card-lift group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-slate-50/70 p-4 hover:border-brand-teal/60 hover:bg-white hover:shadow-md"
         >
           <div>
             <h3 class="text-sm font-bold text-brand-navy group-hover:text-brand-teal-dark transition">

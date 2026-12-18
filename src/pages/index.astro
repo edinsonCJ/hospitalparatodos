@@ -86,20 +86,20 @@ const featuredServices = [
       <div class="grid items-center gap-12 lg:grid-cols-12">
         <!-- Left: Clean Typography & Pill CTAs -->
         <div class="space-y-6 lg:col-span-6">
-          <p class="text-sm font-bold tracking-wide text-brand-teal-dark">
-            Hospital para Todos · Granada, Villavicencio y Acacías
+          <p class="hero-enter text-sm font-bold tracking-wide text-brand-teal-dark">
+            Hospital para Todos · Meta y Bogotá (5 sedes activas)
           </p>
-          <h1 class="text-4xl font-extrabold tracking-tight text-brand-navy sm:text-5xl lg:text-[3.25rem] lg:leading-[1.12]">
+          <h1 class="hero-enter-1 text-4xl font-extrabold tracking-tight text-brand-navy sm:text-5xl lg:text-[3.25rem] lg:leading-[1.12]">
             Cuidamos tu salud y la de tu familia en el Meta
           </h1>
-          <p class="max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
+          <p class="hero-enter-2 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
             Medicina general, medicina interna, laboratorio clínico, rehabilitación visual y auditiva, exámenes médicos ocupacionales y brigadas de salud, con un equipo humano que te atiende con respeto y sin afanes.
           </p>
 
-          <div class="flex flex-wrap items-center gap-3 pt-1">
+          <div class="hero-enter-2 flex flex-wrap items-center gap-3 pt-1">
             <a
               href="/citas/"
-              class="inline-flex items-center gap-2 rounded-full bg-brand-navy px-6 py-3.5 text-sm font-bold text-white shadow-md shadow-brand-navy/20 transition hover:bg-brand-navy-dark"
+              class="inline-flex items-center gap-2 rounded-full bg-brand-navy px-6 py-3.5 text-sm font-bold text-white shadow-md shadow-brand-navy/20 transition hover:-translate-y-0.5 hover:bg-brand-navy-dark hover:shadow-lg active:scale-[0.98]"
             >
               <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
@@ -110,7 +110,7 @@ const featuredServices = [
               href={whatsappUrl('Hola Hospital para Todos, quiero información sobre sus servicios médicos.')}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 rounded-full bg-emerald-600 px-6 py-3.5 text-sm font-bold text-white shadow-md shadow-emerald-600/20 transition hover:bg-emerald-700"
+              class="inline-flex items-center gap-2 rounded-full bg-emerald-600 px-6 py-3.5 text-sm font-bold text-white shadow-md shadow-emerald-600/20 transition hover:-translate-y-0.5 hover:bg-emerald-700 hover:shadow-lg active:scale-[0.98]"
             >
               <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M20.52 3.48A11.86 11.86 0 0012.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.6 5.95L0 24l6.33-1.66a11.86 11.86 0 005.72 1.46h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.43-8.43zm-8.47 18.31h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.86 9.86 0 01-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 012.9 6.99c0 5.46-4.44 9.9-9.89 9.9z"/>
@@ -119,8 +119,15 @@ const featuredServices = [
             </a>
           </div>
 
-          <p class="pt-1 text-xs leading-relaxed text-slate-500 sm:text-sm">
-            Líneas de atención: <a href="tel:+573123209605" class="font-semibold text-slate-700 hover:text-brand-navy">312 320 9605</a> · <a href="tel:+573022036120" class="font-semibold text-slate-700 hover:text-brand-navy">302 203 6120</a> · <a href="tel:+573022167280" class="font-semibold text-slate-700 hover:text-brand-navy">302 216 7280</a>. Sede Principal: Cra. 13 #14-26, Granada, Meta.
+          <p class="hero-enter-2 pt-1 text-xs leading-relaxed text-slate-500 sm:text-sm">
+            Líneas de atención:
+            {SITE.phones.map((p, i) => (
+              <>
+                {i > 0 && ' · '}
+                <a href={p.href} class="font-semibold text-slate-700 hover:text-brand-navy">{p.label}</a>
+              </>
+            ))}
+            . Sedes en Acacías, Granada, Villavicencio y Bogotá.
           </p>
         </div>
 
@@ -128,7 +135,7 @@ const featuredServices = [
         <div class="relative lg:col-span-6">
           <!-- Decorative curved brand accent behind image -->
           <div
-            class="pointer-events-none absolute -inset-3 rounded-[3.2rem] border-4 border-brand-teal/60 opacity-80 [clip-path:polygon(15%_0%,85%_0%,100%_20%,100%_85%,85%_100%,15%_100%,0%_85%,0%_15%)]"
+            class="float-slow pointer-events-none absolute -inset-3 rounded-[3.2rem] border-4 border-brand-teal/60 opacity-80 [clip-path:polygon(15%_0%,85%_0%,100%_20%,100%_85%,85%_100%,15%_100%,0%_85%,0%_15%)]"
             aria-hidden="true"
           ></div>
           <div class="relative overflow-hidden rounded-[2.75rem] border-4 border-white bg-white shadow-2xl shadow-brand-navy/15">
@@ -148,7 +155,7 @@ const featuredServices = [
   </section>
 
   <!-- Floating White Quick Access Card Bar -->
-  <section class="relative z-10 mx-auto -mt-10 max-w-[1500px] px-4 sm:px-6 lg:px-8">
+  <section data-reveal class="relative z-10 mx-auto -mt-10 max-w-[1500px] px-4 sm:px-6 lg:px-8">
     <div class="grid divide-y divide-slate-100 overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xl shadow-slate-200/70 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
       <a href="/citas/" class="group flex items-start gap-4 p-5 transition hover:bg-slate-50">
         <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-brand-navy transition group-hover:bg-brand-navy group-hover:text-white">
@@ -202,7 +209,7 @@ const featuredServices = [
 
   <!-- Featured Services -->
   <section class="mx-auto max-w-[1500px] px-4 py-16 sm:px-6 lg:px-8">
-    <div class="max-w-2xl">
+    <div data-reveal class="max-w-2xl">
       <span class="text-xs font-bold uppercase tracking-wider text-brand-teal-dark">Nuestros Servicios</span>
       <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-brand-navy">
         ¿Por qué confiar en Hospital para Todos?
@@ -213,10 +220,12 @@ const featuredServices = [
     </div>
 
     <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {featuredServices.map((srv) => (
+      {featuredServices.map((srv, idx) => (
         <a
           href={srv.href}
-          class="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:border-brand-teal/50 hover:shadow-lg"
+          data-reveal
+          data-reveal-delay={String((idx % 3) + 1)}
+          class="card-lift group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:border-brand-teal/50 hover:shadow-xl"
         >
           <div>
             <span class="inline-block rounded-full bg-brand-soft px-3 py-1 text-xs font-semibold text-brand-teal-dark">
@@ -240,13 +249,13 @@ const featuredServices = [
   <section class="border-y border-slate-200 bg-white py-16">
     <div class="mx-auto max-w-[1500px] px-4 sm:px-6 lg:px-8">
       <div class="grid gap-10 lg:grid-cols-2">
-        <div class="rounded-3xl border border-slate-200 bg-slate-50/70 p-8">
+        <div data-reveal class="rounded-3xl border border-slate-200 bg-slate-50/70 p-8">
           <h2 class="text-2xl font-bold text-brand-navy">Servicios Médicos y Diagnósticos</h2>
           <p class="mt-2 text-sm text-slate-600">Atención particular y especializada para el cuidado preventivo y diagnóstico.</p>
           <ul class="mt-6 grid gap-2.5 sm:grid-cols-2">
             {NAV_GROUPS.serviciosMedicos.map((item) => (
               <li>
-                <a href={item.href} class="flex items-center gap-2 rounded-xl bg-white px-3.5 py-2.5 text-sm font-medium text-slate-700 shadow-xs transition hover:bg-brand-soft hover:text-brand-navy">
+                <a href={item.href} class="flex items-center gap-2 rounded-xl bg-white px-3.5 py-2.5 text-sm font-medium text-slate-700 shadow-xs transition hover:translate-x-1 hover:bg-brand-soft hover:text-brand-navy">
                   <span class="h-2 w-2 rounded-full bg-brand-teal shrink-0"></span>
                   {item.label}
                 </a>
@@ -255,13 +264,13 @@ const featuredServices = [
           </ul>
         </div>
 
-        <div class="rounded-3xl border border-slate-200 bg-slate-50/70 p-8">
+        <div data-reveal data-reveal-delay="2" class="rounded-3xl border border-slate-200 bg-slate-50/70 p-8">
           <h2 class="text-2xl font-bold text-brand-navy">Salud Ocupacional y Empresas</h2>
           <p class="mt-2 text-sm text-slate-600">Soluciones integrales de medicina laboral y seguridad en el trabajo.</p>
           <ul class="mt-6 grid gap-2.5 sm:grid-cols-2">
             {NAV_GROUPS.saludOcupacional.map((item) => (
               <li>
-                <a href={item.href} class="flex items-center gap-2 rounded-xl bg-white px-3.5 py-2.5 text-sm font-medium text-slate-700 shadow-xs transition hover:bg-brand-soft hover:text-brand-navy">
+                <a href={item.href} class="flex items-center gap-2 rounded-xl bg-white px-3.5 py-2.5 text-sm font-medium text-slate-700 shadow-xs transition hover:translate-x-1 hover:bg-brand-soft hover:text-brand-navy">
                   <span class="h-2 w-2 rounded-full bg-brand-navy shrink-0"></span>
                   {item.label}
                 </a>
@@ -276,7 +285,7 @@ const featuredServices = [
   <!-- Brigadas y Eventos -->
   {events.length > 0 && (
     <section class="mx-auto max-w-[1500px] px-4 py-16 sm:px-6 lg:px-8">
-      <div class="flex flex-wrap items-end justify-between gap-4">
+      <div data-reveal class="flex flex-wrap items-end justify-between gap-4">
         <div>
           <span class="text-xs font-bold uppercase tracking-wider text-brand-teal-dark">Comunidad</span>
           <h2 class="mt-2 text-3xl font-extrabold text-brand-navy">Brigadas y Jornadas de Salud</h2>
@@ -287,13 +296,17 @@ const featuredServices = [
       </div>
 
       <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        {events.map((ev) => (
+        {events.map((ev, idx) => (
           <a
             href={ev.data.wpPath}
-            class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:shadow-md"
+            data-reveal
+            data-reveal-delay={String((idx % 4) + 1)}
+            class="card-lift group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm hover:border-brand-teal/50 hover:shadow-lg"
           >
             {ev.data.heroImage ? (
-              <img src={ev.data.heroImage} alt={ev.data.title} class="h-44 w-full object-cover" loading="lazy" />
+              <div class="overflow-hidden">
+                <img src={ev.data.heroImage} alt={ev.data.title} class="h-44 w-full object-cover transition duration-500 group-hover:scale-105" loading="lazy" />
+              </div>
             ) : (
               <div class="flex h-44 items-center justify-center bg-brand-navy/5 text-brand-navy font-bold">Brigada de Salud</div>
             )}
@@ -309,23 +322,40 @@ const featuredServices = [
     </section>
   )}
 
-  <!-- Locations -->
-  <section class="mx-auto max-w-[1500px] px-4 pb-8 sm:px-6 lg:px-8">
+  <!-- Locations & Contact Numbers -->
+  <section data-reveal class="mx-auto max-w-[1500px] px-4 pb-8 sm:px-6 lg:px-8">
     <div class="rounded-3xl bg-brand-navy px-6 py-12 text-white sm:px-12">
-      <div class="max-w-2xl">
-        <h2 class="text-2xl font-extrabold sm:text-3xl">Encuéntranos en el Meta</h2>
-        <p class="mt-2 text-sm text-slate-300">Visítanos en cualquiera de nuestras sedes o agenda tu cita en línea.</p>
+      <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <div class="max-w-2xl">
+          <span class="text-xs font-bold uppercase tracking-wider text-teal-300">Sedes Activas</span>
+          <h2 class="mt-1 text-2xl font-extrabold sm:text-3xl">Ubícanos en el Meta y Bogotá</h2>
+          <p class="mt-2 text-sm text-slate-300">Visítanos en cualquiera de nuestras 5 sedes activas o llámanos directamente.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          {SITE.phones.map((p) => (
+            <a
+              href={p.href}
+              class="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-xs font-bold text-white transition hover:bg-brand-teal sm:text-sm"
+            >
+              <svg class="h-4 w-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+              </svg>
+              {p.label}
+            </a>
+          ))}
+        </div>
       </div>
-      <div class="mt-8 grid gap-6 md:grid-cols-3">
+
+      <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
         {SITE.locations.map((loc) => (
           <a
             href={loc.mapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="rounded-2xl border border-white/15 bg-white/10 p-5 transition hover:bg-white/15"
+            class="card-lift rounded-2xl border border-white/15 bg-white/10 p-5 transition hover:bg-white/15"
           >
-            <h3 class="text-lg font-bold text-teal-300">{loc.city}</h3>
-            <p class="mt-1 text-sm text-slate-200">{loc.address}</p>
+            <h3 class="text-base font-bold text-teal-300">{loc.city}</h3>
+            <p class="mt-1 text-xs leading-relaxed text-slate-200">{loc.address}</p>
             <span class="mt-3 inline-block text-xs font-semibold text-white underline underline-offset-4">Ver en Google Maps</span>
           </a>
         ))}
