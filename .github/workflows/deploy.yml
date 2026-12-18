@@ -9,27 +9,32 @@ on:
 
 jobs:
   web-deploy:
-    name: Desplegar por FTP a CWP
+    name: Compilar Astro y desplegar por FTP
     runs-on: ubuntu-latest
     steps:
       - name: Descargar codigo del repositorio
         uses: actions/checkout@v4
 
-      - name: Sincronizar archivos por FTP
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'npm'
+
+      - name: Instalar dependencias y compilar
+        run: |
+          npm ci
+          npm run build
+
+      - name: Sincronizar carpeta dist por FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./dist/
           server-dir: ${{ secrets.FTP_REMOTE_DIR }}
           port: 21
           protocol: ftps
           security: loose
           timeout: 60000
-          exclude: |
-            **/.git*
-            **/.git*/**
-            **/.github/**
-            **/.env
-            **/node_modules/**
-            **/README.md
