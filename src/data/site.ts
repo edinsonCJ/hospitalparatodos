@@ -12,6 +12,14 @@ export const SITE = {
   ],
   emails: ['gerente@protegerips.com', 'mercadeo@protegerips.com'],
   facebook: 'https://www.facebook.com/hospitalparatodos.granada',
+  socials: [
+    {
+      id: 'facebook',
+      name: 'Facebook',
+      href: 'https://www.facebook.com/hospitalparatodos.granada',
+      color: '#1877F2',
+    },
+  ],
   locations: [
     {
       city: 'Granada, Meta',

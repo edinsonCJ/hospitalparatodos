@@ -80,3 +80,31 @@
     linear-gradient(180deg, #edf4fc 0%, #f4f9ff 52%, #e9f2fb 100%);
   background-size: auto, auto, 64px 64px, auto;
 }
+
+/* Concentric ripple wave animation for WhatsApp CTA */
+@keyframes wa-ripple {
+  0% {
+    transform: scale(1);
+    opacity: 0.65;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+.wa-wave {
+  animation: wa-ripple 2.1s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.wa-wave-delayed {
+  animation: wa-ripple 2.1s cubic-bezier(0.22, 1, 0.36, 1) 1.05s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wa-wave,
+  .wa-wave-delayed {
+    animation: none;
+    opacity: 0;
+  }
+}
