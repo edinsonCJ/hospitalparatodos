@@ -70,6 +70,94 @@
   box-shadow: 0 6px 16px rgba(34, 42, 120, 0.28);
 }
 
+/* Horizontal compact QR grid on /citas/ */
+.prose-medical .qr-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin: 1.5rem 0;
+}
+
+@media (max-width: 640px) {
+  .prose-medical .qr-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.prose-medical .qr-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem;
+  margin: 0;
+  border-radius: 1rem;
+  border: 1px solid #e2e8f0;
+  background-color: #f8fafc;
+  text-align: center;
+}
+
+.prose-medical .qr-card img {
+  width: 100%;
+  max-width: 170px !important;
+  height: auto;
+  margin: 0 auto !important;
+  border-radius: 0.75rem;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+}
+
+.prose-medical .qr-card figcaption {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-brand-navy);
+}
+
+/* Compact horizontal mascot callout cards on /citas/ */
+.prose-medical .mascot-callout {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.25rem;
+  margin: 1.5rem 0;
+  padding: 1.15rem 1.4rem;
+  border-radius: 1.25rem;
+  border: 1px solid #cbd5e1;
+  background: linear-gradient(135deg, #f0f9ff 0%, #eefbf9 100%);
+}
+
+.prose-medical .mascot-callout.mascot-left {
+  flex-direction: row;
+  justify-content: flex-start;
+}
+
+@media (max-width: 640px) {
+  .prose-medical .mascot-callout,
+  .prose-medical .mascot-callout.mascot-left {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+.prose-medical .mascot-callout img {
+  width: 110px !important;
+  max-width: 110px !important;
+  height: auto;
+  flex-shrink: 0;
+  margin: 0 !important;
+  border-radius: 0.75rem;
+  box-shadow: none !important;
+}
+
+.prose-medical .mascot-callout p {
+  margin: 0 !important;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-brand-navy);
+  text-align: left;
+}
+
 /* Subtle clinical geometric texture (medical crosses + soft dots) for light hero */
 .hero-medical-texture {
   background-color: #eef5fc;
