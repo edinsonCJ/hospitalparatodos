@@ -12,10 +12,10 @@ const year = new Date().getFullYear();
         <a href="/" class="inline-block">
           <img src={SITE.logo} alt="Hospital para Todos" class="h-12 w-auto object-contain" width="192" height="48" loading="lazy" />
         </a>
-        <p class="text-sm leading-relaxed text-slate-300">
+        <p class="text-[15px] leading-relaxed text-slate-300">
           Atención médica integral, laboratorio clínico, salud ocupacional y brigadas de salud en el Meta (Acacías, Granada, Villavicencio) y Bogotá (Río Negro, Puente Aranda).
         </p>
-        <div class="space-y-2 text-sm">
+        <div class="space-y-2 text-[15px]">
           <p class="text-xs font-bold uppercase tracking-wider text-teal-300 pt-1">Números de Contacto</p>
           {SITE.phones.map((p) => (
             <div>
@@ -39,8 +39,8 @@ const year = new Date().getFullYear();
 
       <!-- Servicios Médicos -->
       <div>
-        <h3 class="mb-4 text-sm font-bold uppercase tracking-wider text-teal-300">Servicios Médicos</h3>
-        <ul class="space-y-2 text-sm">
+        <h3 class="mb-4 text-[15px] font-bold uppercase tracking-wider text-teal-300">Servicios Médicos</h3>
+        <ul class="space-y-2 text-[15px]">
           {NAV_GROUPS.serviciosMedicos.slice(0, 8).map((item) => (
             <li>
               <a href={item.href} class="text-slate-300 transition hover:text-white">{item.label}</a>
@@ -51,8 +51,8 @@ const year = new Date().getFullYear();
 
       <!-- Salud Ocupacional -->
       <div>
-        <h3 class="mb-4 text-sm font-bold uppercase tracking-wider text-teal-300">Salud Ocupacional</h3>
-        <ul class="space-y-2 text-sm">
+        <h3 class="mb-4 text-[15px] font-bold uppercase tracking-wider text-teal-300">Salud Ocupacional</h3>
+        <ul class="space-y-2 text-[15px]">
           {NAV_GROUPS.saludOcupacional.slice(0, 8).map((item) => (
             <li>
               <a href={item.href} class="text-slate-300 transition hover:text-white">{item.label}</a>
@@ -63,8 +63,8 @@ const year = new Date().getFullYear();
 
       <!-- Sedes & Enlaces rápidos -->
       <div>
-        <h3 class="mb-4 text-sm font-bold uppercase tracking-wider text-teal-300">Ubícanos</h3>
-        <ul class="space-y-2.5 text-sm">
+        <h3 class="mb-4 text-[15px] font-bold uppercase tracking-wider text-teal-300">Ubícanos</h3>
+        <ul class="space-y-2.5 text-[15px]">
           {SITE.locations.map((loc) => (
             <li>
               <a href={loc.mapsUrl} target="_blank" rel="noopener noreferrer" class="group flex items-start gap-2">
@@ -97,14 +97,14 @@ const year = new Date().getFullYear();
       </div>
     </div>
 
-    <div class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/15 pt-6 text-xs text-slate-400 sm:flex-row">
+    <div class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/15 pt-6 text-[15px] text-slate-300 sm:flex-row">
       <p>© {year} Hospital para Todos. Todos los derechos reservados.</p>
       <div class="flex flex-wrap gap-4">
         <a href="/nosotros/" class="hover:text-white transition">Nosotros</a>
         <a href="/citas/" class="hover:text-white transition">Citas</a>
         <a href="/cotizacion/" class="hover:text-white transition">Cotización</a>
         <a href="/tramites-y-consultas/" class="hover:text-white transition">Trámites y Consultas</a>
-        <a href="/event/" class="hover:text-white transition">Eventos</a>
+        <a href="/brigadas/" class="hover:text-white transition">Brigadas</a>
         <a href="/sitemap-index.xml" class="hover:text-white transition">Mapa del sitio</a>
       </div>
     </div>

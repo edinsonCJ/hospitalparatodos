@@ -1,0 +1,173 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import RelatedServices from '../../components/RelatedServices.astro';
+import ServiceCtaBanner from '../../components/ServiceCtaBanner.astro';
+import { SITE, whatsappUrl } from '../../data/site';
+import { injectContextualLinks } from '../../data/interlinking';
+
+export async function getStaticPaths() {
+  const brigadas = await getCollection('brigadas');
+  return brigadas.map((b) => ({
+    params: { slug: b.data.slug },
+    props: { brigada: b.data, allBrigadas: brigadas.map((x) => x.data) },
+  }));
+}
+
+const { brigada, allBrigadas } = Astro.props;
+const otherBrigadas = allBrigadas.filter((b) => b.slug !== brigada.slug);
+const linkedHtml = injectContextualLinks(brigada.html, brigada.wpPath, 6);
+---
+
+<BaseLayout
+  title={brigada.yoast.title}
+  description={brigada.yoast.description || brigada.excerpt}
+  canonical={brigada.yoast.canonical}
+  robots={brigada.yoast.robots}
+  ogType="article"
+  ogTitle={brigada.yoast.ogTitle}
+  ogDescription={brigada.yoast.ogDescription}
+  ogImage={brigada.yoast.ogImage || brigada.heroImage}
+  breadcrumbs={[
+    { name: 'Inicio', url: '/' },
+    { name: 'Brigadas', url: '/brigadas/' },
+    { name: brigada.title, url: brigada.wpPath },
+  ]}
+>
+  <!-- Service Hero -->
+  <section class="border-b border-slate-200 bg-gradient-to-r from-brand-navy to-brand-navy-dark text-white">
+    <div class="mx-auto max-w-[1500px] px-4 py-12 sm:px-6 lg:px-8">
+      <nav aria-label="Breadcrumb" class="mb-4 flex flex-wrap items-center gap-2 text-sm text-teal-200">
+        <a href="/" class="hover:text-white transition">Inicio</a>
+        <span>/</span>
+        <a href="/brigadas/" class="hover:text-white transition">Brigadas</a>
+        <span>/</span>
+        <span class="text-white/90">{brigada.title}</span>
+      </nav>
+      <span class="inline-block rounded-full border border-teal-400/30 bg-teal-500/15 px-3.5 py-1 text-xs font-semibold text-teal-200">
+        {brigada.category} · Servicio Activo
+      </span>
+      <h1 class="hero-enter mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+        {brigada.title}
+      </h1>
+      <p class="hero-enter-1 mt-3 max-w-3xl text-sm leading-relaxed text-slate-200 sm:text-base">
+        {brigada.excerpt}
+      </p>
+      <div class="hero-enter-2 mt-6 flex flex-wrap gap-3">
+        <a
+          href="/cotizacion/"
+          class="rounded-xl bg-brand-teal px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-brand-teal-dark"
+        >
+          Solicitar esta Brigada
+        </a>
+        <a
+          href={whatsappUrl(`Hola Hospital para Todos, quiero información y cotización sobre: ${brigada.title}.`)}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="rounded-xl border border-white/25 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-white/20"
+        >
+          Consultar por WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content + Sidebar -->
+  <div class="mx-auto max-w-[1500px] px-4 py-12 sm:px-6 lg:px-8">
+    <div class="grid gap-10 lg:grid-cols-12">
+      <div class="space-y-8 lg:col-span-8">
+        <!-- Procedures Checklist Card -->
+        <section data-reveal class="rounded-3xl border border-brand-teal/30 bg-brand-soft/60 p-6 sm:p-8">
+          <h2 class="text-xl font-extrabold text-brand-navy">
+            Procedimientos y servicios incluidos en esta brigada
+          </h2>
+          <ul class="mt-4 grid gap-3 sm:grid-cols-2">
+            {brigada.procedures.map((proc) => (
+              <li class="flex items-start gap-3 rounded-xl bg-white p-3.5 text-sm text-slate-700 shadow-xs">
+                <svg class="mt-0.5 h-5 w-5 shrink-0 text-brand-teal" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                <span>{proc}</span>
+              </li>
+            ))}
+          </ul>
+          <p class="mt-4 text-sm text-slate-700">
+            <strong class="text-brand-navy">Dirigido a:</strong> {brigada.targetAudience}
+          </p>
+        </section>
+
+        <!-- Detailed Service Description -->
+        <article class="prose-medical rounded-3xl border border-slate-200 bg-white p-6 shadow-xs sm:p-10" set:html={linkedHtml} />
+
+        <RelatedServices currentSlug="brigadas-de-salud" heading="Otros servicios complementarios de Hospital para Todos" />
+
+        <ServiceCtaBanner serviceName={brigada.title} />
+      </div>
+
+      <!-- Sidebar -->
+      <aside class="space-y-6 lg:col-span-4">
+        <!-- Other Brigadas -->
+        <div data-reveal class="rounded-3xl border border-slate-200 bg-white p-6 shadow-xs">
+          <h3 class="text-base font-bold text-brand-navy">Otras Brigadas Disponibles</h3>
+          <ul class="mt-3 space-y-1.5 text-sm">
+            {otherBrigadas.map((b) => (
+              <li>
+                <a href={b.wpPath} class="block rounded-xl px-3 py-2 text-slate-700 transition hover:bg-brand-soft hover:text-brand-navy">
+                  <span class="block font-semibold">{b.title}</span>
+                  <span class="block text-xs text-slate-500">{b.category}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <a href="/brigadas/" class="mt-4 inline-block text-xs font-bold text-brand-teal-dark hover:text-brand-navy">
+            Ver todas las brigadas →
+          </a>
+        </div>
+
+        <!-- Quick Quote Card -->
+        <div data-reveal class="card-lift rounded-3xl bg-brand-navy p-6 text-white shadow-lg">
+          <h2 class="text-lg font-bold">¿Quieres programar esta brigada?</h2>
+          <p class="mt-2 text-sm text-slate-200">
+            Atendemos empresas, colegios, municipios y comunidades en Meta y Bogotá.
+          </p>
+          <div class="mt-5 space-y-2.5">
+            <a
+              href={whatsappUrl(`Hola Hospital para Todos, quiero cotizar la ${brigada.title}.`)}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block w-full rounded-xl bg-brand-teal px-4 py-3 text-center text-sm font-bold text-white transition hover:bg-brand-teal-dark"
+            >
+              Cotizar por WhatsApp
+            </a>
+            <a
+              href="/cotizacion/"
+              class="block w-full rounded-xl border border-white/25 bg-white/10 px-4 py-2.5 text-center text-sm font-semibold text-white transition hover:bg-white/20"
+            >
+              Formulario de Cotización
+            </a>
+          </div>
+          <div class="mt-5 space-y-1 border-t border-white/15 pt-4 text-xs text-slate-300">
+            {SITE.phones.map((p) => (
+              <div>Línea: <a href={p.href} class="font-semibold text-teal-300 hover:text-white">{p.label}</a></div>
+            ))}
+          </div>
+        </div>
+
+        <!-- Locations Card -->
+        <div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-xs">
+          <h3 class="text-base font-bold text-brand-navy">Sedes Activas (Meta y Bogotá)</h3>
+          <ul class="mt-4 space-y-3 text-sm">
+            {SITE.locations.map((loc) => (
+              <li class="border-b border-slate-100 pb-3 last:border-0 last:pb-0">
+                <a href={loc.mapsUrl} target="_blank" rel="noopener noreferrer" class="group block">
+                  <span class="font-semibold text-slate-900 group-hover:text-brand-teal-dark">{loc.city}</span>
+                  <span class="block text-xs text-slate-600">{loc.address}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</BaseLayout>

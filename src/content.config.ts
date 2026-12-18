@@ -31,19 +31,20 @@ const pages = defineCollection({
   }),
 });
 
-const events = defineCollection({
-  loader: glob({ pattern: '**/*.json', base: './src/content/events' }),
+const brigadas = defineCollection({
+  loader: glob({ pattern: '**/*.json', base: './src/content/brigadas' }),
   schema: z.object({
     slug: z.string(),
     wpPath: z.string(),
+    category: z.string(),
     title: z.string(),
-    date: z.string(),
-    modified: z.string(),
     heroImage: z.string().nullable().default(null),
-    excerpt: z.string().default(''),
+    excerpt: z.string(),
+    procedures: z.array(z.string()),
+    targetAudience: z.string(),
     yoast: yoastSchema,
     html: z.string(),
   }),
 });
 
-export const collections = { pages, events };
+export const collections = { pages, brigadas };

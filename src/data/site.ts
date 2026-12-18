@@ -83,9 +83,14 @@ export const NAV_GROUPS = {
     { label: 'Distribución de Vacunas', href: '/distribuccion-de-vacunas/' },
   ],
   brigadas: [
+    { label: 'Catálogo de Brigadas', href: '/brigadas/' },
     { label: 'Brigadas de Salud', href: '/brigadas-de-salud/' },
     { label: 'Brigadas Extramural', href: '/brigadas-extramural/' },
-    { label: 'Eventos y Jornadas', href: '/event/' },
-    { label: 'Categoría: Brigadas de Salud', href: '/event-category/brigadas-de-salud/' },
+    { label: 'Brigada en Pediatría', href: '/brigadas/brigada-de-salud-en-pediatria/' },
+    { label: 'Brigada Cardiovascular', href: '/brigadas/brigada-de-salud-para-enfermedades-cardiovasculares/' },
+    { label: 'Brigada en Urología', href: '/brigadas/brigada-de-salud-en-urologia/' },
+    { label: 'Brigada en Otorrinolaringología', href: '/brigadas/brigada-de-salud-en-otorrinolaringologia/' },
+    { label: 'Brigada Visual y Auditiva', href: '/brigadas/brigada-de-salud-visual-y-auditiva/' },
+    { label: 'Brigada Ocupacional y Vacunación', href: '/brigadas/brigada-de-salud-ocupacional-y-vacunacion/' },
   ],
 };

@@ -1,0 +1,145 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ServiceCtaBanner from '../../components/ServiceCtaBanner.astro';
+import { SITE, whatsappUrl } from '../../data/site';
+
+const brigadas = await getCollection('brigadas');
+---
+
+<BaseLayout
+  title="Brigadas de Salud y Servicios Extramurales | Hospital para Todos"
+  description="Conoce las brigadas de salud que realiza Hospital para Todos en Meta y Bogotá: pediatría, cardiología, urología, otorrinolaringología, salud visual y ocupacional."
+  canonical={`${SITE.url}/brigadas/`}
+  breadcrumbs={[
+    { name: 'Inicio', url: '/' },
+    { name: 'Brigadas de Salud', url: '/brigadas/' },
+  ]}
+>
+  <!-- Service Hero -->
+  <section class="border-b border-slate-200 bg-gradient-to-r from-brand-navy to-brand-navy-dark text-white">
+    <div class="mx-auto max-w-[1500px] px-4 py-14 sm:px-6 lg:px-8">
+      <nav aria-label="Breadcrumb" class="mb-4 flex items-center gap-2 text-sm text-teal-200">
+        <a href="/" class="hover:text-white transition">Inicio</a>
+        <span>/</span>
+        <span class="text-white/90">Brigadas</span>
+      </nav>
+      <div class="max-w-3xl space-y-4">
+        <span class="inline-flex items-center gap-2 rounded-full border border-teal-400/30 bg-teal-500/15 px-3.5 py-1 text-xs font-semibold text-teal-200">
+          Portafolio de Brigadas · Meta y Bogotá
+        </span>
+        <h1 class="hero-enter text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">
+          Brigadas de Salud que realiza Hospital para Todos
+        </h1>
+        <p class="hero-enter-1 text-base leading-relaxed text-slate-200">
+          Llevamos médicos especialistas, pruebas diagnósticas y equipos de salud directamente a tu empresa, institución educativa o comunidad, o coordinamos jornadas exclusivas en nuestras 5 sedes activas.
+        </p>
+        <div class="hero-enter-2 flex flex-wrap gap-3 pt-2">
+          <a
+            href="/cotizacion/"
+            class="rounded-xl bg-brand-teal px-6 py-3 text-sm font-bold text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-brand-teal-dark"
+          >
+            Cotizar una Brigada
+          </a>
+          <a
+            href={whatsappUrl('Hola Hospital para Todos, quiero cotizar una Brigada de Salud para mi empresa o comunidad.')}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="rounded-xl border border-white/25 bg-white/10 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/20"
+          >
+            Asesoría por WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Brigadas Service Grid -->
+  <section class="mx-auto max-w-[1500px] px-4 py-14 sm:px-6 lg:px-8">
+    <div data-reveal class="mb-10 flex flex-wrap items-end justify-between gap-4">
+      <div class="max-w-2xl">
+        <span class="text-xs font-bold uppercase tracking-wider text-brand-teal-dark">Servicios Disponibles</span>
+        <h2 class="mt-1 text-2xl font-extrabold text-brand-navy sm:text-3xl">
+          Elige el tipo de brigada que necesitas
+        </h2>
+        <p class="mt-2 text-sm text-slate-600">
+          Cada brigada cuenta con protocolo clínico, talento humano certificado y respaldo diagnóstico de Hospital para Todos.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2 text-xs font-semibold">
+        <a href="/brigadas-de-salud/" class="rounded-lg bg-brand-soft px-3.5 py-2 text-brand-navy transition hover:bg-brand-teal hover:text-white">
+          Información Brigadas de Salud →
+        </a>
+        <a href="/brigadas-extramural/" class="rounded-lg bg-brand-soft px-3.5 py-2 text-brand-navy transition hover:bg-brand-teal hover:text-white">
+          Modalidad Extramural →
+        </a>
+      </div>
+    </div>
+
+    <div class="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+      {brigadas.map((item, idx) => (
+        <article
+          data-reveal
+          data-reveal-delay={String((idx % 3) + 1)}
+          class="card-lift group flex h-full flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm hover:border-brand-teal/60 hover:shadow-xl"
+        >
+          <a href={item.data.wpPath} class="block overflow-hidden bg-slate-100">
+            {item.data.heroImage ? (
+              <img
+                src={item.data.heroImage}
+                alt={item.data.title}
+                class="h-52 w-full object-cover transition duration-500 group-hover:scale-105"
+                loading="lazy"
+              />
+            ) : (
+              <div class="flex h-52 items-center justify-center bg-brand-navy/5 font-bold text-brand-navy">
+                Hospital para Todos
+              </div>
+            )}
+          </a>
+
+          <div class="flex flex-1 flex-col p-6">
+            <span class="inline-block w-fit rounded-full bg-brand-soft px-3 py-1 text-xs font-bold text-brand-teal-dark">
+              {item.data.category}
+            </span>
+
+            <h3 class="mt-3 text-xl font-extrabold text-brand-navy group-hover:text-brand-teal-dark transition">
+              <a href={item.data.wpPath}>{item.data.title}</a>
+            </h3>
+
+            <p class="mt-2 text-[15px] leading-relaxed text-slate-700 text-justify">
+              {item.data.excerpt}
+            </p>
+
+            <!-- Top procedures preview -->
+            <div class="mt-4 border-t border-slate-100 pt-4">
+              <p class="text-xs font-bold uppercase tracking-wide text-slate-600">Procedimientos destacados:</p>
+              <ul class="mt-2 space-y-1.5 text-sm text-slate-700">
+                {item.data.procedures.slice(0, 3).map((proc) => (
+                  <li class="flex items-start gap-2">
+                    <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-teal"></span>
+                    <span>{proc}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="mt-auto pt-6">
+              <a
+                href={item.data.wpPath}
+                class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand-navy px-4 py-3 text-sm font-bold text-white transition hover:bg-brand-teal"
+              >
+                Ver procedimiento y servicio
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="mt-14">
+      <ServiceCtaBanner serviceName="una Brigada de Salud" />
+    </div>
+  </section>
+</BaseLayout>

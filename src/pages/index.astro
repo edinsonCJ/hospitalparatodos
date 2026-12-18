@@ -5,7 +5,7 @@ import { SITE, NAV_GROUPS, whatsappUrl } from '../data/site';
 
 const allPages = await getCollection('pages');
 const homeEntry = allPages.find((p) => p.data.isHome);
-const events = await getCollection('events');
+const brigadas = await getCollection('brigadas');
 
 const yoast = homeEntry?.data.yoast ?? {
   title: 'Hospital para Todos',
@@ -119,7 +119,7 @@ const featuredServices = [
             </a>
           </div>
 
-          <p class="hero-enter-2 pt-1 text-xs leading-relaxed text-slate-500 sm:text-sm">
+          <p class="hero-enter-2 pt-1 text-sm leading-relaxed text-slate-600 sm:text-[15px]">
             Líneas de atención:
             {SITE.phones.map((p, i) => (
               <>
@@ -164,8 +164,8 @@ const featuredServices = [
           </svg>
         </span>
         <div>
-          <h2 class="text-sm font-bold text-brand-navy group-hover:text-brand-teal-dark transition">Agendar una cita</h2>
-          <p class="mt-0.5 text-xs text-slate-500">Pídela en línea o por WhatsApp</p>
+          <h2 class="text-base font-bold text-brand-navy group-hover:text-brand-teal-dark transition">Agendar una cita</h2>
+          <p class="mt-0.5 text-sm text-slate-600">Pídela en línea o por WhatsApp</p>
         </div>
       </a>
 
@@ -176,8 +176,8 @@ const featuredServices = [
           </svg>
         </span>
         <div>
-          <h2 class="text-sm font-bold text-brand-navy group-hover:text-brand-teal-dark transition">Laboratorio Clínico</h2>
-          <p class="mt-0.5 text-xs text-slate-500">Exámenes básicos y especializados</p>
+          <h2 class="text-base font-bold text-brand-navy group-hover:text-brand-teal-dark transition">Laboratorio Clínico</h2>
+          <p class="mt-0.5 text-sm text-slate-600">Exámenes básicos y especializados</p>
         </div>
       </a>
 
@@ -188,8 +188,8 @@ const featuredServices = [
           </svg>
         </span>
         <div>
-          <h2 class="text-sm font-bold text-brand-navy group-hover:text-brand-teal-dark transition">Exámenes Ocupacionales</h2>
-          <p class="mt-0.5 text-xs text-slate-500">Ingreso, alturas y alimentos</p>
+          <h2 class="text-base font-bold text-brand-navy group-hover:text-brand-teal-dark transition">Exámenes Ocupacionales</h2>
+          <p class="mt-0.5 text-sm text-slate-600">Ingreso, alturas y alimentos</p>
         </div>
       </a>
 
@@ -200,8 +200,8 @@ const featuredServices = [
           </svg>
         </span>
         <div>
-          <h2 class="text-sm font-bold text-brand-navy group-hover:text-brand-teal-dark transition">Cotización Empresarial</h2>
-          <p class="mt-0.5 text-xs text-slate-500">Tarifas para empresas y brigadas</p>
+          <h2 class="text-base font-bold text-brand-navy group-hover:text-brand-teal-dark transition">Cotización Empresarial</h2>
+          <p class="mt-0.5 text-sm text-slate-600">Tarifas para empresas y brigadas</p>
         </div>
       </a>
     </div>
@@ -234,9 +234,9 @@ const featuredServices = [
             <h3 class="mt-4 text-xl font-bold text-brand-navy group-hover:text-brand-teal-dark transition">
               {srv.title}
             </h3>
-            <p class="mt-2 text-sm leading-relaxed text-slate-600">{srv.desc}</p>
+            <p class="mt-2 text-[15px] leading-relaxed text-slate-700">{srv.desc}</p>
           </div>
-          <span class="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-brand-teal-dark">
+          <span class="mt-5 inline-flex items-center gap-1 text-[15px] font-semibold text-brand-teal-dark">
             Conocer más
             <span aria-hidden="true" class="transition group-hover:translate-x-1">→</span>
           </span>
@@ -282,39 +282,41 @@ const featuredServices = [
     </div>
   </section>
 
-  <!-- Brigadas y Eventos -->
-  {events.length > 0 && (
+  <!-- Brigadas de Salud -->
+  {brigadas.length > 0 && (
     <section class="mx-auto max-w-[1500px] px-4 py-16 sm:px-6 lg:px-8">
       <div data-reveal class="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-brand-teal-dark">Comunidad</span>
-          <h2 class="mt-2 text-3xl font-extrabold text-brand-navy">Brigadas y Jornadas de Salud</h2>
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-teal-dark">Servicios Extramurales y en Sede</span>
+          <h2 class="mt-2 text-3xl font-extrabold text-brand-navy">Brigadas de Salud Disponibles</h2>
         </div>
-        <a href="/event/" class="text-sm font-semibold text-brand-teal-dark hover:text-brand-navy">
-          Ver todos los eventos →
+        <a href="/brigadas/" class="text-sm font-semibold text-brand-teal-dark hover:text-brand-navy">
+          Ver todas las brigadas →
         </a>
       </div>
 
-      <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        {events.map((ev, idx) => (
+      <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {brigadas.map((b, idx) => (
           <a
-            href={ev.data.wpPath}
+            href={b.data.wpPath}
             data-reveal
-            data-reveal-delay={String((idx % 4) + 1)}
+            data-reveal-delay={String((idx % 3) + 1)}
             class="card-lift group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm hover:border-brand-teal/50 hover:shadow-lg"
           >
-            {ev.data.heroImage ? (
+            {b.data.heroImage ? (
               <div class="overflow-hidden">
-                <img src={ev.data.heroImage} alt={ev.data.title} class="h-44 w-full object-cover transition duration-500 group-hover:scale-105" loading="lazy" />
+                <img src={b.data.heroImage} alt={b.data.title} class="h-44 w-full object-cover transition duration-500 group-hover:scale-105" loading="lazy" />
               </div>
             ) : (
               <div class="flex h-44 items-center justify-center bg-brand-navy/5 text-brand-navy font-bold">Brigada de Salud</div>
             )}
             <div class="flex flex-1 flex-col p-5">
-              <h3 class="text-base font-bold text-brand-navy group-hover:text-brand-teal-dark transition line-clamp-2">
-                {ev.data.title}
+              <span class="text-xs font-bold uppercase tracking-wide text-brand-teal-dark">{b.data.category}</span>
+              <h3 class="mt-1.5 text-lg font-bold text-brand-navy group-hover:text-brand-teal-dark transition line-clamp-2">
+                {b.data.title}
               </h3>
-              <p class="mt-2 text-xs leading-relaxed text-slate-600 line-clamp-3">{ev.data.excerpt}</p>
+              <p class="mt-2 text-sm leading-relaxed text-slate-700 line-clamp-3">{b.data.excerpt}</p>
+              <span class="mt-auto pt-4 text-sm font-semibold text-brand-teal-dark">Ver procedimiento y servicio →</span>
             </div>
           </a>
         ))}
@@ -352,11 +354,13 @@ const featuredServices = [
             href={loc.mapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="card-lift rounded-2xl border border-white/15 bg-white/10 p-5 transition hover:bg-white/15"
+            class="card-lift flex h-full flex-col justify-between rounded-2xl border border-white/15 bg-white/10 p-5 transition hover:bg-white/15"
           >
-            <h3 class="text-base font-bold text-teal-300">{loc.city}</h3>
-            <p class="mt-1 text-xs leading-relaxed text-slate-200">{loc.address}</p>
-            <span class="mt-3 inline-block text-xs font-semibold text-white underline underline-offset-4">Ver en Google Maps</span>
+            <div>
+              <h3 class="text-base font-bold text-teal-300">{loc.city}</h3>
+              <p class="mt-1 text-sm leading-relaxed text-slate-200">{loc.address}</p>
+            </div>
+            <span class="mt-4 inline-block text-sm font-semibold text-white underline underline-offset-4">Ver en Google Maps</span>
           </a>
         ))}
       </div>

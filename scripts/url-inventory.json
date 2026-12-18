@@ -76,11 +76,21 @@
     "https://hospitalparatodos.com/tramites-y-consultas/",
     "https://hospitalparatodos.com/cotizacion/",
     "https://hospitalparatodos.com/examenes-medicos-ocupacionales/",
-    "https://hospitalparatodos.com/event/",
-    "https://hospitalparatodos.com/event/brigada-de-salud-en-pediatria/",
-    "https://hospitalparatodos.com/event/brigada-de-salud-para-enfermedades-cardiovasculares/",
-    "https://hospitalparatodos.com/event/gran-brigada-de-salud-con-medico-urologo-en-granada-meta/",
-    "https://hospitalparatodos.com/event/proyecto/",
-    "https://hospitalparatodos.com/event-category/brigadas-de-salud/"
+    "https://hospitalparatodos.com/brigadas/",
+    "https://hospitalparatodos.com/brigadas/brigada-de-salud-en-pediatria/",
+    "https://hospitalparatodos.com/brigadas/brigada-de-salud-para-enfermedades-cardiovasculares/",
+    "https://hospitalparatodos.com/brigadas/brigada-de-salud-en-urologia/",
+    "https://hospitalparatodos.com/brigadas/brigada-de-salud-en-otorrinolaringologia/",
+    "https://hospitalparatodos.com/brigadas/brigada-de-salud-visual-y-auditiva/",
+    "https://hospitalparatodos.com/brigadas/brigada-de-salud-ocupacional-y-vacunacion/"
+  ],
+  "brigadas": [
+    "https://hospitalparatodos.com/brigadas/",
+    "https://hospitalparatodos.com/brigadas/brigada-de-salud-en-pediatria/",
+    "https://hospitalparatodos.com/brigadas/brigada-de-salud-para-enfermedades-cardiovasculares/",
+    "https://hospitalparatodos.com/brigadas/brigada-de-salud-en-urologia/",
+    "https://hospitalparatodos.com/brigadas/brigada-de-salud-en-otorrinolaringologia/",
+    "https://hospitalparatodos.com/brigadas/brigada-de-salud-visual-y-auditiva/",
+    "https://hospitalparatodos.com/brigadas/brigada-de-salud-ocupacional-y-vacunacion/"
   ]
 }

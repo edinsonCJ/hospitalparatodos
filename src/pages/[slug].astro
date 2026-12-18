@@ -18,7 +18,7 @@ export async function getStaticPaths() {
 }
 
 const { page } = Astro.props;
-const events = await getCollection('events');
+const brigadas = await getCollection('brigadas');
 
 // Remove the legacy flat Elementor bottom CTA block so we replace it with <ServiceCtaBanner />
 const legacyCtaIdx = page.html.indexOf('<h3>Hable con un experto</h3>');
@@ -55,7 +55,7 @@ const breadcrumbs = [
   <!-- Page Header -->
   <section class="border-b border-slate-200 bg-gradient-to-r from-brand-navy to-brand-navy-dark text-white">
     <div class="mx-auto max-w-[1500px] px-4 py-12 sm:px-6 lg:px-8">
-      <nav aria-label="Breadcrumb" class="mb-4 flex items-center gap-2 text-xs text-teal-200">
+      <nav aria-label="Breadcrumb" class="mb-4 flex items-center gap-2 text-sm text-teal-200">
         <a href="/" class="hover:text-white transition">Inicio</a>
         <span>/</span>
         <span class="text-white/90">{page.title}</span>
@@ -115,14 +115,15 @@ const breadcrumbs = [
 
         <ServiceCtaBanner serviceName={page.title} />
 
-        {page.slug === 'blog' && events.length > 0 && (
+        {page.slug === 'blog' && brigadas.length > 0 && (
           <section class="space-y-4">
-            <h2 class="text-2xl font-bold text-brand-navy">Últimas Brigadas y Novedades</h2>
+            <h2 class="text-2xl font-bold text-brand-navy">Brigadas de Salud Disponibles</h2>
             <div class="grid gap-5 sm:grid-cols-2">
-              {events.map((ev) => (
-                <a href={ev.data.wpPath} class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition hover:border-brand-teal hover:shadow-md">
-                  <h3 class="font-bold text-brand-navy">{ev.data.title}</h3>
-                  <p class="mt-2 text-sm text-slate-600 line-clamp-3">{ev.data.excerpt}</p>
+              {brigadas.map((b) => (
+                <a href={b.data.wpPath} class="card-lift rounded-2xl border border-slate-200 bg-white p-5 shadow-xs hover:border-brand-teal hover:shadow-md">
+                  <span class="text-xs font-semibold text-brand-teal-dark">{b.data.category}</span>
+                  <h3 class="mt-1 font-bold text-brand-navy">{b.data.title}</h3>
+                  <p class="mt-2 text-sm text-slate-600 line-clamp-3">{b.data.excerpt}</p>
                 </a>
               ))}
             </div>
@@ -154,7 +155,7 @@ const breadcrumbs = [
               Formulario de Citas
             </a>
           </div>
-          <div class="mt-5 border-t border-white/15 pt-4 text-xs text-slate-300 space-y-1">
+          <div class="mt-5 border-t border-white/15 pt-4 text-sm text-slate-200 space-y-1.5">
             {SITE.phones.map((p) => (
               <div>Línea: <a href={p.href} class="font-semibold text-teal-300 hover:text-white">{p.label}</a></div>
             ))}
@@ -163,13 +164,13 @@ const breadcrumbs = [
 
         <!-- Locations Card -->
         <div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-xs">
-          <h3 class="text-base font-bold text-brand-navy">Sedes Activas (Meta y Bogotá)</h3>
+          <h3 class="text-lg font-bold text-brand-navy">Sedes Activas (Meta y Bogotá)</h3>
           <ul class="mt-4 space-y-3 text-sm">
             {SITE.locations.map((loc) => (
               <li class="border-b border-slate-100 pb-3 last:border-0 last:pb-0">
                 <a href={loc.mapsUrl} target="_blank" rel="noopener noreferrer" class="group block">
                   <span class="font-semibold text-slate-900 group-hover:text-brand-teal-dark">{loc.city}</span>
-                  <span class="block text-xs text-slate-600">{loc.address}</span>
+                  <span class="block text-sm text-slate-600">{loc.address}</span>
                 </a>
               </li>
             ))}
@@ -178,8 +179,8 @@ const breadcrumbs = [
 
         <!-- Related Services (Thematic Silo) -->
         <div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-xs">
-          <h3 class="text-base font-bold text-brand-navy">Servicios Relacionados</h3>
-          <ul class="mt-3 space-y-1.5 text-sm">
+          <h3 class="text-lg font-bold text-brand-navy">Servicios Relacionados</h3>
+          <ul class="mt-3 space-y-1.5 text-[15px]">
             {sidebarRelated.map((item) => (
               <li>
                 <a href={item.href} class="block rounded-lg px-2.5 py-1.5 text-slate-700 transition hover:bg-brand-soft hover:text-brand-navy">

@@ -25,6 +25,14 @@ ErrorDocument 404 /404.html
   # 3. Redirecciones 301 de enlaces anidados heredados del menú antiguo
   RewriteRule ^examenes-medicos-ocupacionales/(prueba-de-paternidad-adn|psicologia-organizacional|tenencia-y-porte-de-armas|vacunacion-empresarial|visiometria|optometria|audiometria|medicina-general)/?$ /$1/ [R=301,L]
 
+  # 3b. Redirecciones 301 de antiguos /event/ y /event-category/ -> nuevo catálogo /brigadas/
+  RewriteRule ^event/?$ /brigadas/ [R=301,L]
+  RewriteRule ^event/brigada-de-salud-en-pediatria/?$ /brigadas/brigada-de-salud-en-pediatria/ [R=301,L]
+  RewriteRule ^event/brigada-de-salud-para-enfermedades-cardiovasculares/?$ /brigadas/brigada-de-salud-para-enfermedades-cardiovasculares/ [R=301,L]
+  RewriteRule ^event/gran-brigada-de-salud-con-medico-urologo-en-granada-meta/?$ /brigadas/brigada-de-salud-en-urologia/ [R=301,L]
+  RewriteRule ^event/proyecto/?$ /brigadas/brigada-de-salud-en-otorrinolaringologia/ [R=301,L]
+  RewriteRule ^event-category/brigadas-de-salud/?$ /brigadas/ [R=301,L]
+
   # 4. Conservar enlaces antiguos a imágenes indexadas en Google Imágenes
   RewriteRule ^wp-content/uploads/(.*)$ /uploads/$1 [R=301,L]
 
