@@ -9,7 +9,7 @@ on:
 
 jobs:
   web-deploy:
-    name: Probar conexion FTP
+    name: Desplegar por FTP a CWP
     runs-on: ubuntu-latest
     steps:
       - name: Descargar codigo del repositorio
@@ -23,6 +23,13 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           server-dir: ${{ secrets.FTP_REMOTE_DIR }}
           port: 21
-          protocol: ftp
+          protocol: ftps
           security: loose
           timeout: 60000
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/.github/**
+            **/.env
+            **/node_modules/**
+            **/README.md
