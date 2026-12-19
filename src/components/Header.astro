@@ -1,5 +1,5 @@
 ---
-import { SITE, NAV_GROUPS } from '../data/site';
+import { SITE, NAV_GROUPS, whatsappUrl } from '../data/site';
 
 const currentPath = Astro.url.pathname;
 ---
@@ -124,67 +124,216 @@ const currentPath = Astro.url.pathname;
     <button
       id="mobile-menu-btn"
       type="button"
-      class="inline-flex items-center justify-center rounded-xl border border-slate-200 p-2 text-slate-700 lg:hidden"
+      class="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-white text-brand-navy shadow-xs transition hover:bg-brand-soft lg:hidden cursor-pointer"
       aria-label="Abrir menú"
       aria-expanded="false"
+      aria-controls="mobile-menu-drawer"
     >
-      <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
         <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
       </svg>
     </button>
   </div>
-
-  <!-- Mobile menu -->
-  <div id="mobile-menu" class="hidden border-t border-slate-200 bg-white px-4 py-4 lg:hidden">
-    <div class="space-y-3">
-      <a href="/" class="block rounded-lg px-3 py-2 font-semibold text-brand-navy hover:bg-slate-100">Inicio</a>
-
-      <details class="rounded-lg border border-slate-200">
-        <summary class="cursor-pointer px-3 py-2.5 text-[15px] font-semibold text-slate-800">Servicios Médicos</summary>
-        <div class="border-t border-slate-100 px-2 py-2">
-          {NAV_GROUPS.serviciosMedicos.map((item) => (
-            <a href={item.href} class="block rounded-md px-3 py-1.5 text-[15px] text-slate-600 hover:bg-brand-soft hover:text-brand-navy">{item.label}</a>
-          ))}
-        </div>
-      </details>
-
-      <details class="rounded-lg border border-slate-200">
-        <summary class="cursor-pointer px-3 py-2.5 text-[15px] font-semibold text-slate-800">Salud Ocupacional</summary>
-        <div class="border-t border-slate-100 px-2 py-2">
-          {NAV_GROUPS.saludOcupacional.map((item) => (
-            <a href={item.href} class="block rounded-md px-3 py-1.5 text-[15px] text-slate-600 hover:bg-brand-soft hover:text-brand-navy">{item.label}</a>
-          ))}
-        </div>
-      </details>
-
-      <details class="rounded-lg border border-slate-200">
-        <summary class="cursor-pointer px-3 py-2.5 text-[15px] font-semibold text-slate-800">Brigadas de Salud</summary>
-        <div class="border-t border-slate-100 px-2 py-2">
-          {NAV_GROUPS.brigadas.map((item) => (
-            <a href={item.href} class="block rounded-md px-3 py-1.5 text-[15px] text-slate-600 hover:bg-brand-soft hover:text-brand-navy">{item.label}</a>
-          ))}
-        </div>
-      </details>
-
-      <div class="flex flex-col gap-1">
-        <a href="/nosotros/" class="rounded-lg px-3 py-2 text-[15px] font-medium text-slate-700 hover:bg-slate-100">Nosotros</a>
-        <a href="/blog/" class="rounded-lg px-3 py-2 text-[15px] font-medium text-slate-700 hover:bg-slate-100">Blog</a>
-        <a href="/tramites-y-consultas/" class="rounded-lg px-3 py-2 text-[15px] font-medium text-slate-700 hover:bg-slate-100">Trámites y Consultas</a>
-      </div>
-
-      <div class="grid grid-cols-2 gap-2 pt-2">
-        <a href="/cotizacion/" class="rounded-xl border border-brand-navy/20 px-4 py-2.5 text-center text-[15px] font-semibold text-brand-navy">Cotización</a>
-        <a href="/citas/" class="rounded-xl bg-brand-teal px-4 py-2.5 text-center text-[15px] font-semibold text-white">Agendar Cita</a>
-      </div>
-    </div>
-  </div>
 </header>
 
+<!-- Mobile Backdrop (Blurred Overlay) -->
+<div
+  id="mobile-menu-backdrop"
+  aria-hidden="true"
+  class="pointer-events-none fixed inset-0 z-[60] bg-brand-navy/45 opacity-0 backdrop-blur-md transition-opacity duration-300 lg:hidden"
+></div>
+
+<!-- Mobile Slide-in Drawer -->
+<aside
+  id="mobile-menu-drawer"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Menú de navegación móvil"
+  aria-hidden="true"
+  class="fixed bottom-0 right-0 top-0 z-[70] flex w-[88vw] max-w-[380px] translate-x-full flex-col bg-white shadow-2xl transition-transform duration-300 ease-out lg:hidden"
+>
+  <!-- Drawer Header -->
+  <div class="flex items-center justify-between border-b border-slate-200 bg-brand-navy px-5 py-4 text-white">
+    <a href="/" class="flex items-center gap-2" aria-label="Inicio - Hospital para Todos">
+      <img src={SITE.logo} alt="Hospital para Todos" class="h-9 w-auto object-contain" width="144" height="36" />
+    </a>
+    <button
+      id="mobile-menu-close"
+      type="button"
+      aria-label="Cerrar menú"
+      class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-white transition hover:bg-white/20 cursor-pointer"
+    >
+      <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Primary Mobile CTAs -->
+  <div class="grid grid-cols-2 gap-2.5 border-b border-slate-100 bg-slate-50/80 px-4 py-3.5">
+    <a
+      href="/citas/"
+      class="rounded-xl bg-brand-teal px-3 py-2.5 text-center text-sm font-bold text-white shadow-sm transition hover:bg-brand-teal-dark"
+    >
+      Agendar Cita
+    </a>
+    <a
+      href="/cotizacion/"
+      class="rounded-xl border border-brand-navy/25 bg-white px-3 py-2.5 text-center text-sm font-bold text-brand-navy transition hover:bg-brand-soft"
+    >
+      Cotización
+    </a>
+  </div>
+
+  <!-- Scrollable Navigation Body -->
+  <nav class="flex-1 space-y-2.5 overflow-y-auto px-4 py-4" aria-label="Navegación móvil">
+    <a
+      href="/"
+      class:list={[
+        'flex items-center justify-between rounded-xl px-4 py-3 text-[15px] font-bold transition',
+        currentPath === '/' ? 'bg-brand-soft text-brand-navy' : 'text-slate-800 hover:bg-slate-100',
+      ]}
+    >
+      <span>Inicio</span>
+      <svg class="h-4 w-4 text-brand-teal" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+      </svg>
+    </a>
+
+    <!-- Acordeón: Servicios Médicos -->
+    <details class="group overflow-hidden rounded-xl border border-slate-200 bg-white">
+      <summary class="flex cursor-pointer list-none items-center justify-between px-4 py-3 text-[15px] font-bold text-brand-navy transition hover:bg-slate-50 [&::-webkit-details-marker]:hidden">
+        <span class="flex items-center gap-2.5">
+          <span class="h-2 w-2 rounded-full bg-brand-teal"></span>
+          Servicios Médicos
+        </span>
+        <svg class="h-4 w-4 text-slate-400 transition-transform duration-200 group-open:rotate-180" viewBox="0 0 20 20" fill="currentColor">
+          <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+        </svg>
+      </summary>
+      <div class="border-t border-slate-100 bg-slate-50/60 px-2 py-2">
+        {NAV_GROUPS.serviciosMedicos.map((item) => (
+          <a
+            href={item.href}
+            class="block rounded-lg px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-brand-soft hover:text-brand-navy"
+          >
+            {item.label}
+          </a>
+        ))}
+      </div>
+    </details>
+
+    <!-- Acordeón: Salud Ocupacional -->
+    <details class="group overflow-hidden rounded-xl border border-slate-200 bg-white">
+      <summary class="flex cursor-pointer list-none items-center justify-between px-4 py-3 text-[15px] font-bold text-brand-navy transition hover:bg-slate-50 [&::-webkit-details-marker]:hidden">
+        <span class="flex items-center gap-2.5">
+          <span class="h-2 w-2 rounded-full bg-brand-navy"></span>
+          Salud Ocupacional
+        </span>
+        <svg class="h-4 w-4 text-slate-400 transition-transform duration-200 group-open:rotate-180" viewBox="0 0 20 20" fill="currentColor">
+          <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+        </svg>
+      </summary>
+      <div class="border-t border-slate-100 bg-slate-50/60 px-2 py-2">
+        {NAV_GROUPS.saludOcupacional.map((item) => (
+          <a
+            href={item.href}
+            class="block rounded-lg px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-brand-soft hover:text-brand-navy"
+          >
+            {item.label}
+          </a>
+        ))}
+      </div>
+    </details>
+
+    <!-- Acordeón: Brigadas de Salud -->
+    <details class="group overflow-hidden rounded-xl border border-slate-200 bg-white">
+      <summary class="flex cursor-pointer list-none items-center justify-between px-4 py-3 text-[15px] font-bold text-brand-navy transition hover:bg-slate-50 [&::-webkit-details-marker]:hidden">
+        <span class="flex items-center gap-2.5">
+          <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+          Brigadas de Salud
+        </span>
+        <svg class="h-4 w-4 text-slate-400 transition-transform duration-200 group-open:rotate-180" viewBox="0 0 20 20" fill="currentColor">
+          <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+        </svg>
+      </summary>
+      <div class="border-t border-slate-100 bg-slate-50/60 px-2 py-2">
+        {NAV_GROUPS.brigadas.map((item) => (
+          <a
+            href={item.href}
+            class="block rounded-lg px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-brand-soft hover:text-brand-navy"
+          >
+            {item.label}
+          </a>
+        ))}
+      </div>
+    </details>
+
+    <!-- Enlaces Institucionales -->
+    <div class="pt-2">
+      <p class="px-3 pb-1.5 text-xs font-bold uppercase tracking-wider text-slate-500">Institucional</p>
+      <div class="divide-y divide-slate-100 overflow-hidden rounded-xl border border-slate-200 bg-white">
+        <a href="/nosotros/" class="flex items-center justify-between px-4 py-3 text-[15px] font-medium text-slate-700 transition hover:bg-brand-soft hover:text-brand-navy">
+          <span>Nosotros</span>
+          <span class="text-slate-400">→</span>
+        </a>
+        <a href="/blog/" class="flex items-center justify-between px-4 py-3 text-[15px] font-medium text-slate-700 transition hover:bg-brand-soft hover:text-brand-navy">
+          <span>Blog</span>
+          <span class="text-slate-400">→</span>
+        </a>
+        <a href="/tramites-y-consultas/" class="flex items-center justify-between px-4 py-3 text-[15px] font-medium text-slate-700 transition hover:bg-brand-soft hover:text-brand-navy">
+          <span>Trámites y Consultas</span>
+          <span class="text-slate-400">→</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Drawer Footer: Direct Contact -->
+  <div class="border-t border-slate-200 bg-slate-50 px-4 py-3.5">
+    <div class="flex items-center justify-between gap-2">
+      <a
+        href={SITE.phones[0].href}
+        class="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm font-bold text-brand-navy transition hover:bg-brand-soft"
+      >
+        <span>Tel: {SITE.phones[0].label}</span>
+      </a>
+      <a
+        href={whatsappUrl('Hola Hospital para Todos, necesito información.')}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-emerald-700"
+      >
+        WhatsApp
+      </a>
+    </div>
+  </div>
+</aside>
+
 <script>
-  const btn = document.getElementById('mobile-menu-btn');
-  const menu = document.getElementById('mobile-menu');
-  btn?.addEventListener('click', () => {
-    const isHidden = menu?.classList.toggle('hidden');
-    btn.setAttribute('aria-expanded', String(!isHidden));
+  const openBtn = document.getElementById('mobile-menu-btn');
+  const closeBtn = document.getElementById('mobile-menu-close');
+  const backdrop = document.getElementById('mobile-menu-backdrop');
+  const drawer = document.getElementById('mobile-menu-drawer');
+
+  function setMenuOpen(open: boolean) {
+    if (!backdrop || !drawer || !openBtn) return;
+
+    backdrop.classList.toggle('opacity-0', !open);
+    backdrop.classList.toggle('opacity-100', open);
+    backdrop.classList.toggle('pointer-events-none', !open);
+
+    drawer.classList.toggle('translate-x-full', !open);
+    drawer.classList.toggle('translate-x-0', open);
+    drawer.setAttribute('aria-hidden', String(!open));
+    openBtn.setAttribute('aria-expanded', String(open));
+    document.body.classList.toggle('overflow-hidden', open);
+  }
+
+  openBtn?.addEventListener('click', () => setMenuOpen(true));
+  closeBtn?.addEventListener('click', () => setMenuOpen(false));
+  backdrop?.addEventListener('click', () => setMenuOpen(false));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') setMenuOpen(false);
   });
 </script>
