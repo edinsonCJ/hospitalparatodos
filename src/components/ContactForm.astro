@@ -14,6 +14,7 @@ const {
 } = Astro.props;
 
 const recipientEmail = 'programas.sistemas2022@gmail.com';
+const ccEmails = 'mercadeo@protegerips.com,gerente@protegerips.com';
 
 const subjectMap = {
   citas: 'Solicitud de Cita Médica - Hospital para Todos',
@@ -60,6 +61,7 @@ const serviceOptions =
     data-whatsapp={SITE.whatsappNumber}
     data-subject={subjectMap[formType]}
     data-recipient={recipientEmail}
+    data-cc={ccEmails}
   >
     <!-- Honeypot anti-spam -->
     <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off" />
@@ -222,6 +224,7 @@ const serviceOptions =
     if (!form.reportValidity()) return;
 
     const recipient = form.dataset.recipient;
+    const cc = form.dataset.cc || '';
     const subject = form.dataset.subject || 'Solicitud web - Hospital para Todos';
     const fd = new FormData(form);
 
@@ -236,6 +239,8 @@ const serviceOptions =
       _captcha: 'false',
       _honey: fd.get('_honey') || '',
     };
+
+    if (cc) payload['_cc'] = cc;
 
     const empresa = (fd.get('empresa') || '').toString().trim();
     if (empresa) payload['Empresa / Personas'] = empresa;
