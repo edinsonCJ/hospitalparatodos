@@ -13,9 +13,6 @@ const {
   subtitle = 'Completa tus datos y envía tu solicitud directamente a nuestro correo o por WhatsApp.',
 } = Astro.props;
 
-const recipientEmail = 'programas.sistemas2022@gmail.com';
-const ccEmails = 'mercadeo@protegerips.com,gerente@protegerips.com';
-
 const subjectMap = {
   citas: 'Solicitud de Cita Médica - Hospital para Todos',
   cotizacion: 'Nueva Solicitud de Cotización - Hospital para Todos',
@@ -60,8 +57,6 @@ const serviceOptions =
     class="space-y-4"
     data-whatsapp={SITE.whatsappNumber}
     data-subject={subjectMap[formType]}
-    data-recipient={recipientEmail}
-    data-cc={ccEmails}
   >
     <!-- Honeypot anti-spam -->
     <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off" />
@@ -218,38 +213,26 @@ const serviceOptions =
     return lines.join('\n');
   }
 
-  // Primary submit: Send directly to email via FormSubmit AJAX
+  // Primary submit: Send directly from our own domain via /enviar-cotizacion.php
   form?.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!form.reportValidity()) return;
 
-    const recipient = form.dataset.recipient;
-    const cc = form.dataset.cc || '';
     const subject = form.dataset.subject || 'Solicitud web - Hospital para Todos';
     const fd = new FormData(form);
 
     const payload = {
-      Nombre: fd.get('nombre') || '',
-      'Teléfono': fd.get('telefono') || '',
-      Correo: fd.get('correo') || '',
-      Sede: fd.get('sede') || '',
-      Servicio: fd.get('servicio') || '',
-      _subject: subject,
-      _template: 'table',
-      _captcha: 'false',
-      _honey: fd.get('_honey') || '',
+      nombre: (fd.get('nombre') || '').toString().trim(),
+      telefono: (fd.get('telefono') || '').toString().trim(),
+      correo: (fd.get('correo') || '').toString().trim(),
+      sede: (fd.get('sede') || '').toString().trim(),
+      servicio: (fd.get('servicio') || '').toString().trim(),
+      empresa: (fd.get('empresa') || '').toString().trim(),
+      fecha: (fd.get('fecha') || '').toString().trim(),
+      mensaje: (fd.get('mensaje') || '').toString().trim(),
+      asunto: subject,
+      _honey: (fd.get('_honey') || '').toString(),
     };
-
-    if (cc) payload['_cc'] = cc;
-
-    const empresa = (fd.get('empresa') || '').toString().trim();
-    if (empresa) payload['Empresa / Personas'] = empresa;
-
-    const fecha = (fd.get('fecha') || '').toString().trim();
-    if (fecha) payload['Fecha deseada'] = fecha;
-
-    const mensaje = (fd.get('mensaje') || '').toString().trim();
-    if (mensaje) payload['Mensaje'] = mensaje;
 
     if (submitBtn) {
       submitBtn.disabled = true;
@@ -258,7 +241,7 @@ const serviceOptions =
     showStatus('Enviando tu solicitud por correo electrónico...', false);
 
     try {
-      const res = await fetch(`https://formsubmit.co/ajax/${recipient}`, {
+      const res = await fetch('/enviar-cotizacion.php', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -267,11 +250,11 @@ const serviceOptions =
         body: JSON.stringify(payload),
       });
       const data = await res.json();
-      if (res.ok && (data.success === 'true' || data.success === true)) {
-        showStatus('¡Solicitud enviada con éxito! Nuestro equipo recibió tu correo y te responderá muy pronto.', false);
+      if (res.ok && data.success) {
+        showStatus(data.message || '¡Solicitud enviada con éxito! Nuestro equipo te responderá muy pronto.', false);
         form.reset();
       } else {
-        showStatus('No se pudo completar el envío por correo en este momento. Puedes enviarlo directamente por WhatsApp.', true);
+        showStatus(data.message || 'No se pudo completar el envío por correo en este momento. Puedes enviarlo directamente por WhatsApp.', true);
       }
     } catch {
       showStatus('Error de conexión al enviar el correo. Puedes usar el botón de WhatsApp para atención inmediata.', true);
