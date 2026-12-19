@@ -227,18 +227,24 @@ const serviceOptions =
 
     const payload = {
       Nombre: fd.get('nombre') || '',
-      Telefono: fd.get('telefono') || '',
+      'Teléfono': fd.get('telefono') || '',
       Correo: fd.get('correo') || '',
       Sede: fd.get('sede') || '',
       Servicio: fd.get('servicio') || '',
-      Empresa_o_Personas: fd.get('empresa') || 'N/A',
-      Fecha_Deseada: fd.get('fecha') || 'N/A',
-      Mensaje: fd.get('mensaje') || '',
       _subject: subject,
       _template: 'table',
       _captcha: 'false',
       _honey: fd.get('_honey') || '',
     };
+
+    const empresa = (fd.get('empresa') || '').toString().trim();
+    if (empresa) payload['Empresa / Personas'] = empresa;
+
+    const fecha = (fd.get('fecha') || '').toString().trim();
+    if (fecha) payload['Fecha deseada'] = fecha;
+
+    const mensaje = (fd.get('mensaje') || '').toString().trim();
+    if (mensaje) payload['Mensaje'] = mensaje;
 
     if (submitBtn) {
       submitBtn.disabled = true;
